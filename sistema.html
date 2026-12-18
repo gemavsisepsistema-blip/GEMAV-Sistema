@@ -607,6 +607,7 @@ textarea{resize:vertical;min-height:60px}
     <button class="btn" style="padding:14px 22px;font-size:14px" onclick="loginStep1('g')"><i class="ti ti-user-shield"></i>Juvenil (Gestor)</button>
     <button class="btn" style="padding:14px 22px;font-size:14px" onclick="loginStep1('a')"><i class="ti ti-user"></i>Técnico A</button>
     <button class="btn" style="padding:14px 22px;font-size:14px" onclick="loginStep1('b')"><i class="ti ti-user"></i>Técnico B</button>
+    <button class="btn" style="padding:14px 22px;font-size:14px" onclick="loginStep1('g','Admin')"><i class="ti ti-shield-lock"></i>Admin</button>
   </div>
   <div id="login-pass-box" style="display:none;flex-direction:column;align-items:center;gap:8px;margin-top:4px">
     <div id="login-pass-label" style="color:#cdd8e8;font-size:13px"></div>
@@ -4307,7 +4308,7 @@ textarea{resize:vertical;min-height:60px}
     <div class="fg"><label>Nova senha</label>
       <div style="position:relative"><input type="password" id="ts-n1" style="padding-right:38px">
       <button type="button" class="olho" onclick="verSenha('ts-n1',this)"><i class="ti ti-eye"></i></button></div>
-      <div class="hint">Mínimo 6 caracteres.</div></div>
+      <div class="hint">Mínimo 5 caracteres.</div></div>
     <div class="fg"><label>Repetir a nova senha</label>
       <div style="position:relative"><input type="password" id="ts-n2" style="padding-right:38px"
         onkeydown="if(event.key==='Enter')salvarTrocaSenha()">
@@ -4601,7 +4602,7 @@ const STORE_PREFIX = '';
 const _sp = s => STORE_PREFIX + s;
 const SUPABASE_URL = 'https://sthqesvkxtfnvsvzluib.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_e7zAIHzuwzWgn9Z0QJMaeg_20MDeS37';
-const SYSTEM_VERSION = '20261214-001'; // nuvem própria da GEMAV: tabela gemav_registros, dividida com o App de campo
+const SYSTEM_VERSION = '20261218-001'; // nuvem própria da GEMAV: tabela gemav_registros, dividida com o App de campo
 /* Auto-atualização por document.write foi removida: reescrever a página inteira
    colide com os const/let já declarados (ex.: SYSTEM_VERSION) e quebra o script.
    Atualização de versão continua pelo aviso via versao.json (banner de update). */
@@ -5304,14 +5305,14 @@ const DEFAULT_DISPLAY_NAMES={g:'Juvenil (Gestor)',a:'T\u00e9cnico A',b:'T\u00e9c
 let DISPLAY_NAMES={...DEFAULT_DISPLAY_NAMES};
 // alias para compatibilidade com botões da topbar
 function setU(u){ const _ov=document.getElementById('login-overlay'); if(_ov) _ov.style.display='flex'; loginStep1(u); }
-let _loginU=null;
-function loginStep1(u){
-  _loginU=u;
+let _loginU=null, _loginNome=null;
+function loginStep1(u,nome){
+  _loginU=u; _loginNome=nome||null;
   const box=document.getElementById('login-pass-box');
   const lbl=document.getElementById('login-pass-label');
   const inp=document.getElementById('login-pass-input');
   const msg=document.getElementById('login-msg');
-  if(lbl) lbl.textContent='Senha de '+DISPLAY_NAMES[u]+':';
+  if(lbl) lbl.textContent='Senha de '+(nome||DISPLAY_NAMES[u])+':';
   if(box) box.style.display='flex';
   if(msg) msg.textContent='';
   if(inp){ inp.value=''; inp.focus(); }
@@ -5324,7 +5325,7 @@ async function loginStep2(){
   if(!pass){ if(msgEl) msgEl.textContent='Digite a senha.'; return; }
   if(msgEl) msgEl.textContent='Verificando...';
   try{
-    const res=await cloudRequest('rpc/gedrem_login',{ method:'POST', body: JSON.stringify({p_name:PROFILE_NAMES[u], p_password:pass}) });
+    const res=await cloudRequest('rpc/gedrem_login',{ method:'POST', body: JSON.stringify({p_name:(_loginNome||PROFILE_NAMES[u]), p_password:pass}) });
     const rows=await res.json();
     if(!rows.length || !rows[0].ok){
       if(msgEl) msgEl.textContent='Senha incorreta. Tente novamente.'; else alert('Senha incorreta.');

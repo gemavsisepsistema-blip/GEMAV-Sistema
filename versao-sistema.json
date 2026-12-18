@@ -1,6 +1,7 @@
 {
-  "versao": "20261214-001",
+  "versao": "20261218-001",
+  "systemVersion": "20261218-001",
   "arquivo": "sistema.html",
-  "data": "2026-12-14",
-  "nota": "Nuvem propria da GEMAV e ponte com o App de campo"
+  "data": "2026-12-18",
+  "nota": "Perfil Admin e senha minima de 5 caracteres"
 }
