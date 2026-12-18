@@ -651,8 +651,8 @@ textarea{resize:vertical;min-height:60px}
   <div class="ns">Relatório Fotográfico</div>
   <div class="ni" id="n-rfot" onclick="go('rfot')"><i class="ti ti-photo"></i>Rel. Fotográfico</div>
   <div class="ni" id="n-med" onclick="go('med')"><i class="ti ti-clipboard-list"></i>Medições</div>
-  <div class="ni" id="n-furo" onclick="go('furo')"><i class="ti ti-map-pin-plus"></i>Furos / Serviços</div>
-  <div class="ni" id="n-hist" onclick="go('hist')"><i class="ti ti-checkup-list"></i>Validação de Furos<span class="nbadge" id="hist-badge" style="display:none">0</span></div>
+  <div class="ni" id="n-furo" onclick="go('furo')"><i class="ti ti-map-pin-plus"></i>Buracos / Serviços</div>
+  <div class="ni" id="n-hist" onclick="go('hist')"><i class="ti ti-checkup-list"></i>Validação de Buracos<span class="nbadge" id="hist-badge" style="display:none">0</span></div>
   <div class="ni" id="n-eq" onclick="go('eq')"><i class="ti ti-users"></i>Equipes do RF</div>
   <div class="ns">Serviços Interno</div>
   <div class="ni" id="n-ci" onclick="go('ci')"><i class="ti ti-message-2"></i>C.I.</div>
@@ -680,7 +680,10 @@ textarea{resize:vertical;min-height:60px}
 
 <!-- ── DASHBOARD ── -->
 <div class="pg on" id="pg-dash">
-  <div class="pt">Visão Geral</div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+    <div class="pt">Visão Geral</div>
+    <div id="dash-ver" class="no-print" onclick="checkSistemaUpdate(true)" title="Versão do sistema · clique para procurar atualização" style="cursor:pointer;white-space:nowrap;font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:20px;background:var(--bg2,#EEF1F5);color:var(--text2,#5b6472);border:1px solid var(--border,#dde2e8)"></div>
+  </div>
   <div class="ps">Acompanhamento integrado · GEMAV · Campo Grande – MS</div>
   <div id="dash-install-card" class="fcard no-print" style="display:none;align-items:center;gap:12px;background:var(--blue-bg);border-color:var(--blue)">
     <i class="ti ti-device-mobile-down" style="font-size:26px;color:var(--blue);flex-shrink:0"></i>
@@ -3854,7 +3857,7 @@ textarea{resize:vertical;min-height:60px}
 <div id="gm-root">
 <div class="pg" id="pg-med">
   <div class="ph"><h1><i class="ti ti-clipboard-list"></i>Medições</h1>
-    <p>Cada medição agrupa os furos e o relatório fotográfico de um período/lote.</p></div>
+    <p>Cada medição agrupa os buracos e o relatório fotográfico de um período/lote.</p></div>
 
   <div class="tabs">
     <div class="tab on" onclick="gm_medStab(this,'med-form')"><i class="ti ti-file-plus"></i>Nova Medição</div>
@@ -3901,14 +3904,14 @@ textarea{resize:vertical;min-height:60px}
           <option value="antes" selected>Antes (o buraco)</option>
           <option value="depois">Depois (o remendo)</option>
           <option value="maior">A maior das duas</option>
-        </select><div class="hint">De onde sai a área de cada furo</div></div>
+        </select><div class="hint">De onde sai a área de cada buraco</div></div>
         <div><button class="btn sm" onclick="gm_medDiaLimpar()"><i class="ti ti-eraser"></i>Limpar</button></div>
       </div>
       <div class="brow">
         <button class="btn bp sm" onclick="gm_medDiaImprimir()"><i class="ti ti-printer"></i>Imprimir medição</button>
         <button class="btn sm" onclick="gm_medDiaPlanilha()"><i class="ti ti-table-export"></i>Exportar planilha</button>
         <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;align-self:center">
-          <input type="checkbox" id="md-soval" onchange="gm_medDiaRender()" style="width:auto"> Contar somente furos validados</label>
+          <input type="checkbox" id="md-soval" onchange="gm_medDiaRender()" style="width:auto"> Contar somente buracos validados</label>
       </div>
       <div class="al ae" id="md-err"><i class="ti ti-alert-circle"></i><span></span></div>
       <div class="al ag" id="md-ok"><i class="ti ti-circle-check"></i><span></span></div>
@@ -3922,12 +3925,12 @@ textarea{resize:vertical;min-height:60px}
 
 <!-- ============================================================ FUROS -->
 <div class="pg" id="pg-furo">
-  <div class="ph"><h1><i class="ti ti-map-pin-plus"></i>Furos / Serviços</h1>
-    <p>Lançamento individual de cada furo com as fotos que compõem o relatório.</p></div>
+  <div class="ph"><h1><i class="ti ti-map-pin-plus"></i>Buracos / Serviços</h1>
+    <p>Lançamento individual de cada buraco com as fotos que compõem o relatório.</p></div>
 
   <div class="tabs">
-    <div class="tab on" onclick="gm_furoStab(this,'furo-form')"><i class="ti ti-plus"></i>Lançar Furo</div>
-    <div class="tab" onclick="gm_furoStab(this,'furo-lista')"><i class="ti ti-list"></i>Furos Lançados</div>
+    <div class="tab on" onclick="gm_furoStab(this,'furo-form')"><i class="ti ti-plus"></i>Lançar Buraco</div>
+    <div class="tab" onclick="gm_furoStab(this,'furo-lista')"><i class="ti ti-list"></i>Buracos Lançados</div>
   </div>
 
   <div id="furo-form">
@@ -3935,7 +3938,7 @@ textarea{resize:vertical;min-height:60px}
       <div class="fhead"><i class="ti ti-clipboard-data"></i>Identificação</div>
       <div class="fr4">
         <div class="fg"><label>Medição *</label><select id="f-med" onchange="gm_furoOnMed()"></select></div>
-        <div class="fg"><label>Nº do Furo *</label><input type="number" id="f-num" min="1">
+        <div class="fg"><label>Nº do Buraco *</label><input type="number" id="f-num" min="1">
           <div class="hint">Numeração automática · sequencial na medição</div></div>
         <div class="fg"><label>Data do serviço *</label><input type="date" id="f-data"></div>
         <div class="fg"><label>Equipe</label><select id="gm-f-eq"></select></div>
@@ -3955,8 +3958,8 @@ textarea{resize:vertical;min-height:60px}
     </div>
 
     <div class="fcard">
-      <div class="fhead"><i class="ti ti-camera"></i>Registro Fotográfico do Furo</div>
-      <p style="font-size:12px;color:var(--text2);margin-bottom:11px">Duas fotos por furo (ANTES e DEPOIS) — é exatamente o par que ocupa uma linha do bloco impresso. As imagens são reduzidas automaticamente para não pesar o arquivo.</p>
+      <div class="fhead"><i class="ti ti-camera"></i>Registro Fotográfico do Buraco</div>
+      <p style="font-size:12px;color:var(--text2);margin-bottom:11px">Duas fotos por buraco (ANTES e DEPOIS) — é exatamente o par que ocupa uma linha do bloco impresso. As imagens são reduzidas automaticamente para não pesar o arquivo.</p>
       <div class="fgrid" style="max-width:520px">
         <div class="fslot" id="f-slot-0" onclick="document.getElementById('f-file-0').click()">
           <i class="ti ti-photo-plus"></i><span>Foto 1 · Antes</span>
@@ -4003,7 +4006,7 @@ textarea{resize:vertical;min-height:60px}
 
   <div class="tabs">
     <div class="tab on" onclick="gm_histStab(this,'hist-dia')"><i class="ti ti-calendar-check"></i>Diário por Dia / Equipe</div>
-    <div class="tab" onclick="gm_histStab(this,'hist-furo')"><i class="ti ti-list-check"></i>Validação por Furo</div>
+    <div class="tab" onclick="gm_histStab(this,'hist-furo')"><i class="ti ti-list-check"></i>Validação por Buraco</div>
     <div class="tab" onclick="gm_histStab(this,'hist-aud')"><i class="ti ti-history"></i>Auditoria</div>
   </div>
 
@@ -4021,7 +4024,7 @@ textarea{resize:vertical;min-height:60px}
     <div class="card tw">
       <table class="dt"><thead><tr>
         <th>Data</th><th>Equipe</th><th>Medição</th><th>Ruas</th>
-        <th class="ac">Furos</th><th class="ac">Fotos</th>
+        <th class="ac">Buracos</th><th class="ac">Fotos</th>
         <th class="ac">Pend.</th><th class="ac">Valid.</th><th class="ac">Devol.</th>
         <th class="ac">Situação do dia</th><th class="ac">Ações</th>
       </tr></thead><tbody id="h-tb-dia"></tbody></table>
@@ -4051,7 +4054,7 @@ textarea{resize:vertical;min-height:60px}
     <div class="card tw">
       <table class="dt"><thead><tr>
         <th style="width:34px" class="ac"><input type="checkbox" id="hf-all" onchange="gm_histSelTodos(this.checked)"></th>
-        <th class="ac">Fotos</th><th class="ac">Furo</th><th>Data</th><th>Bairro / Rua</th><th>Serviço</th>
+        <th class="ac">Fotos</th><th class="ac">Buraco</th><th>Data</th><th>Bairro / Rua</th><th>Serviço</th>
         <th>Equipe</th><th>Lançado por</th><th class="ac">Situação</th><th class="ac">Ações</th>
       </tr></thead><tbody id="h-tb-furo"></tbody></table>
     </div>
@@ -4073,7 +4076,7 @@ textarea{resize:vertical;min-height:60px}
 <!-- ============================================================ RELATÓRIO FOTOGRÁFICO -->
 <div class="pg" id="pg-rfot">
   <div class="ph"><h1><i class="ti ti-camera"></i>Relatório Fotográfico — GEMAV</h1>
-    <p>Furos com documentação fotográfica · Campo Grande – MS</p></div>
+    <p>Buracos com documentação fotográfica · Campo Grande – MS</p></div>
 
   <div class="kg" id="rf-kpis"></div>
 
@@ -4124,7 +4127,7 @@ textarea{resize:vertical;min-height:60px}
       <div class="fhead"><i class="ti ti-file-plus"></i>Nova demanda</div>
       <p style="font-size:12.5px;color:var(--text2);margin-bottom:12px">
         Lançamento pelo computador. O que vem do celular já chega aqui pela sincronização.</p>
-      <div class="brow"><button class="btn bp" onclick="go('furo')"><i class="ti ti-map-pin-plus"></i>Abrir o lançamento de furo</button></div>
+      <div class="brow"><button class="btn bp" onclick="go('furo')"><i class="ti ti-map-pin-plus"></i>Abrir o lançamento de buraco</button></div>
     </div>
   </div>
 
@@ -4134,19 +4137,19 @@ textarea{resize:vertical;min-height:60px}
       <div class="fhead"><i class="ti ti-adjustments"></i>Parâmetros do Relatório</div>
       <div class="fr4">
         <div class="fg"><label>Data do relatório</label><input type="date" id="r-data" onchange="gm_rfPreview()">
-          <div class="hint">Vazio = usa a data de cada furo</div></div>
+          <div class="hint">Vazio = usa a data de cada buraco</div></div>
         <div class="fg"><label>Dia de serviço</label><select id="r-fdata" onchange="gm_rfPreview()"><option value="">Todos os dias</option></select>
           <div class="hint">É o que separa um relatório do outro</div></div>
         <div class="fg"><label>Equipe</label><select id="r-feq" onchange="gm_rfPreview()"><option value="">Todas as equipes</option></select>
           <div class="hint">Um relatório por dia e por equipe</div></div>
         <div class="fg"><label>Blocos por página</label><select id="r-bpp" onchange="gm_rfPreview()">
-          <option value="8" selected>8 (padrão · 16 furos)</option>
-          <option value="6">6 (12 furos)</option>
-          <option value="4">4 (8 furos)</option>
+          <option value="8" selected>8 (padrão · 16 buracos)</option>
+          <option value="6">6 (12 buracos)</option>
+          <option value="4">4 (8 buracos)</option>
         </select></div>
       </div>
       <div class="fr4">
-        <div class="fg"><label>Intervalo de furos — de</label><input type="number" id="r-de" min="1" oninput="gm_rfPreview()" placeholder="1"></div>
+        <div class="fg"><label>Intervalo de buracos — de</label><input type="number" id="r-de" min="1" oninput="gm_rfPreview()" placeholder="1"></div>
         <div class="fg"><label>até</label><input type="number" id="r-ate" min="1" oninput="gm_rfPreview()" placeholder="último"></div>
         <div class="fg"><label>Altura da foto (mm)</label><input type="number" id="r-hf" value="24" min="14" max="40" oninput="gm_rfPreview()"></div>
         <div class="fg" style="display:flex;align-items:flex-end"><label style="display:flex;align-items:center;gap:7px;text-transform:none;font-size:12px">
@@ -4154,8 +4157,8 @@ textarea{resize:vertical;min-height:60px}
       </div>
       <div class="fr2">
         <div class="fg"><label style="display:flex;align-items:center;gap:7px;text-transform:none;font-size:12.5px">
-          <input type="checkbox" id="r-soval" onchange="gm_rfPreview()" style="width:auto"> Imprimir <b>somente furos validados</b></label>
-          <div class="hint">Desmarcado: imprime tudo, e o furo ainda não validado sai com tarja no bloco.</div></div>
+          <input type="checkbox" id="r-soval" onchange="gm_rfPreview()" style="width:auto"> Imprimir <b>somente buracos validados</b></label>
+          <div class="hint">Desmarcado: imprime tudo, e o buraco ainda não validado sai com tarja no bloco.</div></div>
         <div class="fg"><label style="display:flex;align-items:center;gap:7px;text-transform:none;font-size:12.5px">
           <input type="checkbox" id="r-tarja" checked onchange="gm_rfPreview()" style="width:auto"> Marcar no documento o que <b>não está validado</b></label>
           <div class="hint">Tarja “AGUARDANDO VALIDAÇÃO” / “DEVOLVIDO” sobre o bloco.</div></div>
@@ -4172,7 +4175,7 @@ textarea{resize:vertical;min-height:60px}
       </div>
       <div class="brow" style="padding:12px 16px;margin:0">
         <button class="btn bp" onclick="gm_rfAbrirImpressao()"><i class="ti ti-printer"></i>Imprimir relatório do dia</button>
-        <button class="btn bgo" onclick="gm_abrirEditor(gm_rfDiaAtual(),gm_rfEqAtual())"><i class="ti ti-edit"></i>Editar os furos deste dia</button>
+        <button class="btn bgo" onclick="gm_abrirEditor(gm_rfDiaAtual(),gm_rfEqAtual())"><i class="ti ti-edit"></i>Editar os buracos deste dia</button>
         <button class="btn" onclick="gm_rfPreview()"><i class="ti ti-refresh"></i>Atualizar prévia</button>
       </div>
     </div>
@@ -4198,7 +4201,7 @@ textarea{resize:vertical;min-height:60px}
     <div class="fg" style="margin-top:10px"><label>Serviço</label><select id="lo-srv"><option value="">— não alterar —</option></select></div>
     <div class="fg" style="margin-top:10px"><label>Equipe</label><select id="lo-eq"><option value="">— não alterar —</option></select></div>
     <div class="fg" style="margin-top:10px"><label>Medição</label><select id="lo-med"><option value="">— não alterar —</option></select>
-      <div class="hint">Use para encaixar na medição os furos que o campo lançou como avulsos.</div></div>
+      <div class="hint">Use para encaixar na medição os buracos que o campo lançou como avulsos.</div></div>
     <div class="al ae" id="lote-err"><i class="ti ti-alert-circle"></i><span></span></div>
     <div class="brow" style="justify-content:flex-end;margin-top:14px">
       <button class="btn" onclick="document.getElementById('lote-modal').style.display='none'">Cancelar</button>
@@ -4232,7 +4235,7 @@ textarea{resize:vertical;min-height:60px}
       <div class="al ag" id="gm-eq-ok"><i class="ti ti-circle-check"></i><span></span></div>
     </div>
     <div class="card tw"><table class="dt"><thead><tr>
-      <th>Equipe</th><th>Encarregado</th><th>Região</th><th class="ac">Furos lançados</th><th class="ac">Ações</th>
+      <th>Equipe</th><th>Encarregado</th><th>Região</th><th class="ac">Buracos lançados</th><th class="ac">Ações</th>
     </tr></thead><tbody id="eq-tb"></tbody></table></div>
   </div>
 
@@ -4273,7 +4276,7 @@ textarea{resize:vertical;min-height:60px}
   <div class="modal-box" style="width:min(1180px,96vw);margin:34px auto">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
       <i class="ti ti-edit" style="color:var(--gold);font-size:20px"></i>
-      <div><b style="font-size:16px" id="ed-tit">Furos do dia</b>
+      <div><b style="font-size:16px" id="ed-tit">Buracos do dia</b>
         <div style="font-size:12.5px;color:var(--text2)" id="ed-sub"></div></div>
       <button class="btn sm" style="margin-left:auto" onclick="document.getElementById('ed-modal').style.display='none'">
         <i class="ti ti-x"></i>Fechar</button>
@@ -4282,13 +4285,13 @@ textarea{resize:vertical;min-height:60px}
       Altere direto na tabela — cada campo é salvo ao sair dele. As dimensões alimentam a
       <b>Medição do Dia</b>; a coluna “Antes” é a base padrão do cálculo.</p>
     <div style="overflow-x:auto"><table class="dt" style="font-size:12px"><thead><tr>
-      <th class="ac">Furo</th><th>Bairro / Rua</th><th>Serviço</th><th>Equipe</th>
+      <th class="ac">Buraco</th><th>Bairro / Rua</th><th>Serviço</th><th>Equipe</th>
       <th class="ac" colspan="3" style="background:var(--blue-bg);color:var(--blue)">Antes — L × C × E</th>
       <th class="ac" colspan="3" style="background:var(--green-bg);color:var(--green)">Depois — L × C × E</th>
       <th class="ar">Área (m²)</th><th class="ac">Fotos</th><th class="ac">Ações</th>
     </tr></thead><tbody id="rf-ed-tb"></tbody></table></div>
     <div class="brow" style="margin-top:12px">
-      <button class="btn bp sm" onclick="gm_rfDiaAddFuro()"><i class="ti ti-plus"></i>Adicionar furo neste dia</button>
+      <button class="btn bp sm" onclick="gm_rfDiaAddFuro()"><i class="ti ti-plus"></i>Adicionar buraco neste dia</button>
       <button class="btn sm" onclick="gm_edImprimir()"><i class="ti ti-printer"></i>Imprimir esta medição</button>
       <span id="rf-ed-info" style="font-size:12px;color:var(--text2);align-self:center"></span>
     </div>
@@ -4333,14 +4336,14 @@ textarea{resize:vertical;min-height:60px}
         <option>Falta foto do antes ou do depois</option>
         <option>Bairro/Rua incorreto</option>
         <option>Serviço incorreto</option>
-        <option>Furo duplicado</option>
+        <option>Buraco duplicado</option>
         <option>Data do serviço incorreta</option>
         <option>Serviço não executado / não confere no campo</option>
         <option value="Outro">Outro (descrever abaixo)</option>
       </select></div>
     <div class="fg" style="margin-top:10px"><label>Descrição para o apontador</label>
       <textarea id="dv-txt" placeholder="O que precisa ser corrigido"></textarea>
-      <div class="hint">O apontador vê este texto no celular e reenvia o furo corrigido.</div></div>
+      <div class="hint">O apontador vê este texto no celular e reenvia o buraco corrigido.</div></div>
     <div class="brow" style="justify-content:flex-end;margin-top:14px">
       <button class="btn" onclick="document.getElementById('dv-modal').style.display='none'">Cancelar</button>
       <button class="btn bd" id="dv-ok"><i class="ti ti-send"></i>Devolver</button>
@@ -4351,7 +4354,7 @@ textarea{resize:vertical;min-height:60px}
 <!-- ================= AUDITORIA DO FURO ================= -->
 <div id="au-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-box" style="width:min(640px,94vw)">
-    <div style="font-size:15px;font-weight:700;margin-bottom:2px" id="au-tit">Auditoria do furo</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:2px" id="au-tit">Auditoria do buraco</div>
     <div style="font-size:12.5px;color:var(--text2);margin-bottom:14px" id="au-sub"></div>
     <div id="au-corpo"></div>
     <div class="brow" style="justify-content:flex-end;margin-top:14px">
@@ -4602,7 +4605,7 @@ const STORE_PREFIX = '';
 const _sp = s => STORE_PREFIX + s;
 const SUPABASE_URL = 'https://sthqesvkxtfnvsvzluib.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_e7zAIHzuwzWgn9Z0QJMaeg_20MDeS37';
-const SYSTEM_VERSION = '20261218-001'; // nuvem própria da GEMAV: tabela gemav_registros, dividida com o App de campo
+const SYSTEM_VERSION = '20261218-002'; // nuvem própria da GEMAV: tabela gemav_registros, dividida com o App de campo
 /* Auto-atualização por document.write foi removida: reescrever a página inteira
    colide com os const/let já declarados (ex.: SYSTEM_VERSION) e quebra o script.
    Atualização de versão continua pelo aviso via versao.json (banner de update). */
@@ -16624,7 +16627,7 @@ let CFG_USERS=[
    modulos:['dash','a60','a059','a100','a107','a109','oficios','prog','mapa','pcrit','orc','indeniz','bib']},
 ];
 const ALL_MODULOS=['dash','rfot','med','furo','hist','eq','cs','falacg','oficios','ci','ssi','said','reqab','solalm','dboard','orc','indeniz','bib','marmitex','resumo','prog','mapa','patio','proc','vt','adm','cfg'];
-const MOD_LABELS={'dash':'Dashboard','rfot':'Rel. Fotográfico','med':'Medições','furo':'Furos / Serviços','hist':'Validação de Furos','eq':'Equipes do RF','cs':'Ctrl. Serviços','falacg':'Fala CG','oficios':'Ofícios','ci':'C.I.','ssi':'S.S.I.','said':'Saideiras','reqab':'Req. Abastecimento','solalm':'Sol. Almoxarifado','resumo':'Resumo Geral','prog':'Programação','said':'Saideiras','reqab':'Req. Abastecimento','solalm':'Sol. Almoxarifado','dboard':'Diário de Bordo','orc':'Orçamentos','indeniz':'Indenização Transp.','bib':'Biblioteca','marmitex':'Req. Almoço','mapa':'Mapa','patio':'Pátio','proc':'Processo · ETP','vt':'Vale Transporte','adm':'Área Admin.','cfg':'Configurações'};
+const MOD_LABELS={'dash':'Dashboard','rfot':'Rel. Fotográfico','med':'Medições','furo':'Buracos / Serviços','hist':'Validação de Furos','eq':'Equipes do RF','cs':'Ctrl. Serviços','falacg':'Fala CG','oficios':'Ofícios','ci':'C.I.','ssi':'S.S.I.','said':'Saideiras','reqab':'Req. Abastecimento','solalm':'Sol. Almoxarifado','resumo':'Resumo Geral','prog':'Programação','said':'Saideiras','reqab':'Req. Abastecimento','solalm':'Sol. Almoxarifado','dboard':'Diário de Bordo','orc':'Orçamentos','indeniz':'Indenização Transp.','bib':'Biblioteca','marmitex':'Req. Almoço','mapa':'Mapa','patio':'Pátio','proc':'Processo · ETP','vt':'Vale Transporte','adm':'Área Admin.','cfg':'Configurações'};
 
 async function cfgAdmRender(){
   aplicarDisplayNames();
@@ -19603,38 +19606,74 @@ async function dispForcar(deviceId){
   }catch(e){ _om('Erro: '+e.message); }
 }
 
-async function checkSistemaUpdate(){
-  const statusEl = document.getElementById('upd-status');
-  const badgeEl  = document.getElementById('upd-badge');
-  if(!statusEl) return;
-  try {
-    const url = `${SUPABASE_URL}/storage/v1/object/public/gemav-docs/gemav/sistema/versao.json?t=${Date.now()}`;
-    const res = await fetch(url);
-    if(!res.ok){ statusEl.textContent='Sem informações de versão disponíveis.'; return; }
-    _updMeta = await res.json();
-    const _vn=v=>{const m=String(v||'').match(/(\d{6,8})\D+(\d+)/);return m?(parseInt(m[1],10)*100000+parseInt(m[2],10)):0;};
-    if(_vn(_updMeta.versao) > _vn(SYSTEM_VERSION)){
-      // AUTO-ATUALIZAÇÃO: recarrega buscando a versão nova (com cache-bust), sem re-download
-      if(location.protocol.startsWith('http') && sessionStorage.getItem('gedrem_sys_upd')!==_updMeta.versao){
-        sessionStorage.setItem('gedrem_sys_upd',_updMeta.versao);
-        statusEl.innerHTML='<span style="color:#16a34a;font-weight:600">⬇ Atualizando o sistema para '+_updMeta.versao+'...</span>';
-        setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(_updMeta.versao)),1200);
-        return;
-      }
-      // Há versão nova
-      statusEl.innerHTML = `<span style="color:#16a34a;font-weight:600">✅ Nova versão disponível: <b>${_updMeta.versao}</b></span>`
-        + (_updMeta.changelog ? `<br><span style="color:#64748b">${_updMeta.changelog}</span>` : '')
-        + `<br><small style="color:#94a3b8">Publicado em ${_updMeta.publicado_em||_updMeta.data}</small>`;
-      badgeEl.style.display='inline';
-      document.getElementById('btn-atualizar').style.animation='pulse 1.5s infinite';
-    } else {
-      statusEl.innerHTML = `<span style="color:#64748b">✔ Sistema atualizado · versão <b>${SYSTEM_VERSION}</b></span>`;
-      badgeEl.style.display='none';
-    }
-  } catch(e){
-    statusEl.textContent='Não foi possível verificar atualizações.';
+/* ===== ATUALIZAÇÃO AUTOMÁTICA DO SISTEMA (sem reinstalar) =====
+   Procura no canal do GitHub (versao-sistema.json) ao abrir, a cada 15 min e
+   ao voltar para a janela. Achou versão nova: se a pessoa está na Visão Geral
+   (ou no login) troca na hora; senão avisa no selo da versão e troca quando
+   voltar para a Visão Geral. No programa instalado (.exe) a casca baixa o
+   sistema.html novo e recarrega; no navegador recarrega sem cache. */
+const SYS_CANAL='https://gemavsisepsistema-blip.github.io/GEMAV-Sistema/';
+let _sysNova=null, _sysAplicando=false;
+const _sysVn=v=>{const m=String(v||'').match(/(\d{6,8})\D+(\d+)/);return m?(parseInt(m[1],10)*100000+parseInt(m[2],10)):0;};
+function sysPintarVersao(){
+  const el=document.getElementById('dash-ver'); if(!el) return;
+  if(_sysNova){
+    el.innerHTML='<i class="ti ti-download"></i> Versão '+SYSTEM_VERSION+' · nova '+_sysNova+' — atualizar';
+    el.style.background='#E8F5EA'; el.style.color='#1E6B2E'; el.style.borderColor='#9BD3A6';
+  } else {
+    el.innerHTML='<i class="ti ti-circle-check"></i> Versão '+SYSTEM_VERSION;
+    el.style.background=''; el.style.color=''; el.style.borderColor='';
   }
 }
+function sysTelaParada(){
+  const lo=document.getElementById('login-overlay');
+  if(lo && lo.style.display!=='none') return true;
+  const d=document.getElementById('pg-dash'); return !!(d && d.classList.contains('on'));
+}
+function sysAplicarAtualizacao(){
+  if(!_sysNova || _sysAplicando) return;
+  const tent=sessionStorage.getItem('gemav_sys_upd');
+  if(tent && tent.split('|')[0]===_sysNova && Date.now()-(+tent.split('|')[1]||0) < 15*60*1000) return;
+  _sysAplicando=true;
+  sessionStorage.setItem('gemav_sys_upd',_sysNova+'|'+Date.now());
+  const st=document.getElementById('upd-status');
+  if(st) st.innerHTML='<span style="color:#16a34a;font-weight:600">⬇ Atualizando o sistema para '+_sysNova+'...</span>';
+  const el=document.getElementById('dash-ver'); if(el) el.innerHTML='<i class="ti ti-refresh"></i> Atualizando para '+_sysNova+'…';
+  setTimeout(()=>{
+    if(window.TESTE_CASCA && typeof window.TESTE_CASCA.atualizar==='function'){ window.TESTE_CASCA.atualizar(); return; }
+    if(location.protocol.startsWith('http')){ location.replace(location.pathname+'?v='+encodeURIComponent(_sysNova)); return; }
+    _sysAplicando=false;
+    if(st) st.innerHTML='<span style="color:#b45309">Há a versão '+_sysNova+'. Abra pelo programa GEMAV instalado ou pelo link do GitHub para atualizar sozinho.</span>';
+  },1200);
+}
+async function checkSistemaUpdate(forcar){
+  const statusEl=document.getElementById('upd-status');
+  const badgeEl=document.getElementById('upd-badge');
+  sysPintarVersao();
+  try{
+    const res=await fetch(SYS_CANAL+'versao-sistema.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok){ if(statusEl) statusEl.textContent='Sem informações de versão disponíveis.'; return; }
+    _updMeta=await res.json();
+    const pub=_updMeta.systemVersion||_updMeta.versao;
+    _sysNova = _sysVn(pub) > _sysVn(SYSTEM_VERSION) ? pub : null;
+    sysPintarVersao();
+    if(_sysNova){
+      if(statusEl) statusEl.innerHTML='<span style="color:#16a34a;font-weight:600">✅ Nova versão disponível: <b>'+_sysNova+'</b></span>'
+        +(_updMeta.nota?'<br><span style="color:#64748b">'+_updMeta.nota+'</span>':'');
+      if(badgeEl) badgeEl.style.display='inline';
+      if(forcar===true || sysTelaParada()) sysAplicarAtualizacao();
+    } else {
+      if(statusEl) statusEl.innerHTML='<span style="color:#64748b">✔ Sistema atualizado · versão <b>'+SYSTEM_VERSION+'</b></span>';
+      if(badgeEl) badgeEl.style.display='none';
+    }
+  }catch(e){
+    if(statusEl) statusEl.textContent='Não foi possível verificar atualizações (sem internet?).';
+  }
+}
+setTimeout(()=>{ sysPintarVersao(); checkSistemaUpdate(); },4000);
+setInterval(()=>{ if(!document.hidden) checkSistemaUpdate(); },15*60*1000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkSistemaUpdate(); });
+window.addEventListener('online',()=>checkSistemaUpdate());
 
 async function admPublicarSistema(evt){
   const file = evt.target.files[0];
@@ -19691,31 +19730,9 @@ async function admPublicarSistema(evt){
 }
 
 async function sistemaAtualizar(){
-  const btn = document.getElementById('btn-atualizar');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="ti ti-loader"></i> Baixando...';
-  try {
-    const url = `${SUPABASE_URL}/storage/v1/object/public/gemav-docs/sistema/sisep_gedrem_latest.html?t=${Date.now()}`;
-    const res = await fetch(url);
-    if(!res.ok) throw new Error('Arquivo não encontrado no servidor.');
-    const blob = await res.blob();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'sisep_gedrem_db210626_v3_nuvem.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(a.href);
-    const statusEl = document.getElementById('upd-status');
-    if(statusEl) statusEl.innerHTML = '<span style="color:#16a34a;font-weight:600">⬇ Download concluído!</span><br>'
-      + '<small style="color:#64748b">Feche este sistema, substitua o arquivo pelo que acabou de baixar e abra-o novamente.</small>';
-    btn.innerHTML = '<i class="ti ti-check"></i> Baixado!';
-    document.getElementById('upd-badge').style.display='none';
-  } catch(e){
-    alert('Erro ao baixar atualização: ' + e.message);
-    btn.disabled = false;
-    btn.innerHTML = '<i class="ti ti-cloud-download"></i>Atualizar Sistema';
-  }
+  await checkSistemaUpdate();
+  if(_sysNova) sysAplicarAtualizacao();
+  else _om('O sistema já está na versão mais nova ('+SYSTEM_VERSION+').');
 }
 
 
@@ -19932,7 +19949,7 @@ async function _sysInstall(){
 
 <script>
 /* ======================================================================
-   GEMAV · RELATÓRIO FOTOGRÁFICO, FUROS E MEDIÇÕES
+   GEMAV · RELATÓRIO FOTOGRÁFICO, BURACOS E MEDIÇÕES
    Telas, cálculos e layout de impressão trazidos do sistema RR Barros.
    Tudo que este bloco declara usa o prefixo gm_, para conviver com o
    restante do GEMAV sem disputar nenhum nome. Os dados moram em stores
@@ -19942,7 +19959,7 @@ const gm_LOGO_ORGAO_PADRAO   = (typeof SISEP_LOGO!=='undefined') ? SISEP_LOGO : 
 const gm_LOGO_EMPRESA_PADRAO = (typeof GEMAV_LOGO!=='undefined') ? GEMAV_LOGO : '';
 
 /* Lojas compartilhadas com o App de campo (mesmos nomes dos dois lados):
-   furos, relatorios, fotos e servicos. O que é só do escritório continua
+   buracos, relatorios, fotos e servicos. O que é só do escritório continua
    com o prefixo rf_, para não brigar com as lojas antigas do sistema
    (equipes e funcionarios já existem aqui com outro conteúdo). */
 const gm_SMAP = {medicoes:'rf_medicoes',furos:'furos',relatorios:'relatorios',
@@ -20087,7 +20104,7 @@ async function gm_cfgKpis(){
     const bytes = fur.reduce((s,f)=>s+(f.fotos||[]).filter(Boolean).reduce((a,b)=>a+b.length,0),0);
     gm_$('cfg-kpis').innerHTML = `
       ${gm_kpi('Medições', med.length,'','bl')}
-      ${gm_kpi('Furos lançados', fur.length,'','gn')}
+      ${gm_kpi('Buracos lançados', fur.length,'','gn')}
       ${gm_kpi('Fotos armazenadas', fotos,'','am')}
       ${gm_kpi('Equipes / Funcionários', eqp.length+' / '+fun.length,'','pu')}
       ${gm_kpi('Espaço usado (aprox.)', (bytes/1048576).toFixed(1)+' MB','imagens em base64','rd')}`;
@@ -20156,9 +20173,9 @@ function gm_backupImport(input){
   fr.readAsText(f); input.value='';
 }
 function gm_zerarTudo(){
-  gm_confirmar('Apagar todos os dados','Todas as medições, furos e fotos serão <b>apagados definitivamente</b>. Esta ação não pode ser desfeita. Continuar?',async()=>{
+  gm_confirmar('Apagar todos os dados','Todas as medições, buracos e fotos serão <b>apagados definitivamente</b>. Esta ação não pode ser desfeita. Continuar?',async()=>{
     for(const s of ['medicoes','furos']) await gm_dbClear(s);
-    gm_alerta('cfg-bk','Todos os registros de medições e furos foram apagados.');
+    gm_alerta('cfg-bk','Todos os registros de medições e buracos foram apagados.');
     gm_cfgKpis(); gm_dashRender();
   });
 }
@@ -20278,7 +20295,7 @@ async function gm_medEditar(id){
 }
 function gm_medExcluir(id, rotulo, qtd){
   gm_confirmar('Excluir medição',
-    `A <b>${gm_esc(rotulo)}</b> e seus <b>${qtd} furo(s)</b> (com as fotos) serão apagados. Continuar?`, async()=>{
+    `A <b>${gm_esc(rotulo)}</b> e seus <b>${qtd} buraco(s)</b> (com as fotos) serão apagados. Continuar?`, async()=>{
     const furos = await gm_dbGetAll('furos');
     for(const f of furos.filter(x=>x.medicaoId===id)) await gm_dbDelete('furos', f.id);
     await gm_dbDelete('medicoes', id);
@@ -20382,14 +20399,14 @@ async function gm_furoSave(seguirProximo){
   const srv = gm_$('f-srv').value;
   const dt  = gm_$('f-data').value;
   if(!mid){ gm_alerta('furo-err','Selecione a medição.'); return false; }
-  if(!num){ gm_alerta('furo-err','Informe o número do furo.'); return false; }
+  if(!num){ gm_alerta('furo-err','Informe o número do buraco.'); return false; }
   if(!rua){ gm_alerta('furo-err','Informe o Bairro / Rua.'); return false; }
   if(!srv){ gm_alerta('furo-err','Selecione o serviço executado.'); return false; }
   if(!dt){ gm_alerta('furo-err','Informe a data do serviço.'); return false; }
 
   const furos = await gm_dbGetAll('furos');
   const dup = furos.find(f=>f.medicaoId===mid && parseInt(f.num)===num && f.id!==gm_FURO_EDIT);
-  if(dup){ gm_alerta('furo-err',`Já existe o furo nº <b>${num}</b> nesta medição. Altere o número ou edite o registro existente.`); return false; }
+  if(dup){ gm_alerta('furo-err',`Já existe o buraco nº <b>${num}</b> nesta medição. Altere o número ou edite o registro existente.`); return false; }
 
   const l = parseFloat(gm_$('f-larg').value)||0, c = parseFloat(gm_$('f-comp').value)||0;
   const anterior = gm_FURO_EDIT ? furos.find(f=>f.id===gm_FURO_EDIT) : null;
@@ -20405,7 +20422,7 @@ async function gm_furoSave(seguirProximo){
     lat: anterior ? (anterior.lat||null) : null,
     lng: anterior ? (anterior.lng||null) : null,
     /* Lançamento do próprio gestor já nasce validado; dos demais perfis entra Pendente.
-       Se um furo já validado é alterado por outro perfil, volta para Pendente. */
+       Se um buraco já validado é alterado por outro perfil, volta para Pendente. */
     status: anterior
       ? ((CU==='g') ? (anterior.status||'Validado')
                     : (anterior.status==='Validado' ? 'Pendente' : (anterior.status||'Pendente')))
@@ -20419,11 +20436,11 @@ async function gm_furoSave(seguirProximo){
     else await gm_dbAdd('furos', rec);
     const salvo = gm_FURO_EDIT ? rec : (await gm_dbGetAll('furos')).find(x=>x.medicaoId===mid && x.num===num);
     await gm_histLog(gm_FURO_EDIT?'Alterou':'Lançou','furo', (salvo&&salvo.uid)||rec.uid,
-      `Furo nº ${num} · ${rua} · ${gm_fmtData(dt)}`, '');
+      `Buraco nº ${num} · ${rua} · ${gm_fmtData(dt)}`, '');
     if(anterior && anterior.status==='Validado' && rec.status==='Pendente')
-      await gm_histLog('Voltou para pendente','furo', rec.uid, `Furo nº ${num} alterado após validação`, '');
+      await gm_histLog('Voltou para pendente','furo', rec.uid, `Buraco nº ${num} alterado após validação`, '');
     const nFotos = rec.fotos.filter(Boolean).length;
-    gm_alerta('furo-ok', `Furo nº <b>${num}</b> — ${gm_esc(rua)} salvo${gm_FURO_EDIT?' (alterado)':''} com ${nFotos} foto(s).`);
+    gm_alerta('furo-ok', `Buraco nº <b>${num}</b> — ${gm_esc(rua)} salvo${gm_FURO_EDIT?' (alterado)':''} com ${nFotos} foto(s).`);
     const guardaRua = rua, guardaSrv = srv, guardaData = dt;
     gm_furoReset();
     if(seguirProximo){ gm_$('f-rua').value = guardaRua; gm_$('f-srv').value = guardaSrv; gm_$('f-data').value = guardaData; }
@@ -20457,11 +20474,11 @@ async function gm_furoEditar(id){
   gm_$('f-btn-cancel').style.display='';
   gm_$('f-btn-save').innerHTML = '<i class="ti ti-device-floppy"></i>Salvar Alterações';
   document.querySelectorAll('#pg-furo .tab')[0].click();
-  gm_alerta('furo-edit','Editando o furo nº <b>'+f.num+'</b>. Clique em “Cancelar edição” para voltar a lançar novos furos.',0);
+  gm_alerta('furo-edit','Editando o buraco nº <b>'+f.num+'</b>. Clique em “Cancelar edição” para voltar a lançar novos buracos.',0);
   window.scrollTo(0,0);
 }
 function gm_furoExcluir(id, num){
-  gm_confirmar('Excluir furo', `O furo nº <b>${num}</b> e suas fotos serão apagados. Continuar?`, async()=>{
+  gm_confirmar('Excluir furo', `O buraco nº <b>${num}</b> e suas fotos serão apagados. Continuar?`, async()=>{
     await gm_dbDelete('furos', id);
     await gm_furoRenderLista(); gm_dashRender();
   });
@@ -20488,18 +20505,18 @@ async function gm_furoRenderLista(){
     }).sort((a,b)=> (a.medicaoId-b.medicaoId) || (a.num-b.num));
 
     const nFotos = lista.reduce((s,f)=>s+(f.fotos||[]).filter(Boolean).length,0);
-    gm_$('fl-info').innerHTML = `<b>${lista.length}</b> furo(s) · <b>${nFotos}</b> foto(s)` +
+    gm_$('fl-info').innerHTML = `<b>${lista.length}</b> buraco(s) · <b>${nFotos}</b> foto(s)` +
       (lista.length? ` · numeração de ${lista[0].num} a ${lista[lista.length-1].num}` : '');
 
     if(!lista.length){
-      gm_$('fl-grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><i class="ti ti-map-pin-off"></i>Nenhum furo encontrado com esses filtros.</div>`;
+      gm_$('fl-grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><i class="ti ti-map-pin-off"></i>Nenhum buraco encontrado com esses filtros.</div>`;
       return;
     }
     gm_$('fl-grid').innerHTML = lista.map(f=>{
       const m = mapM.get(f.medicaoId);
       const fts = (f.fotos||[]);
       return `<div class="furocard">
-        <div class="fh"><b>Furo nº ${f.num}</b>
+        <div class="fh"><b>Buraco nº ${f.num}</b>
           <span style="display:flex;align-items:center;gap:6px">
             <span class="st ${gm_ST_CLS[gm_furoStatus(f)]}">${gm_furoStatus(f)}</span>
             <span style="font-size:11px;color:var(--text2)">${gm_fmtData(f.data)}</span></span></div>
@@ -20549,7 +20566,7 @@ async function gm_eqSave(){
   await gm_preencherSelects(); await gm_eqRenderEquipes();
 }
 function gm_eqExcluir(id,nome){
-  gm_confirmar('Excluir equipe',`A equipe <b>${gm_esc(nome)}</b> será removida do cadastro. Os furos já lançados mantêm o nome registrado. Continuar?`,async()=>{
+  gm_confirmar('Excluir equipe',`A equipe <b>${gm_esc(nome)}</b> será removida do cadastro. Os buracos já lançados mantêm o nome registrado. Continuar?`,async()=>{
     await gm_dbDelete('equipes', id); await gm_preencherSelects(); await gm_eqRenderEquipes();
   });
 }
@@ -20723,7 +20740,7 @@ async function gm_histRenderDias(){
         <td class="ac" style="white-space:nowrap">
           ${x.pend?`<button class="btn sm bg" title="Validar o dia inteiro" onclick="gm_histValidarDia('${x.chave}')"><i class="ti ti-check"></i>Validar dia</button>`:''}
           <button class="btn ic sm" title="Devolver o dia" onclick="gm_histDevolverDia('${x.chave}')"><i class="ti ti-arrow-back-up"></i></button>
-          <button class="btn ic sm" title="Ver furos deste dia" onclick="gm_histVerDia('${x.chave}')"><i class="ti ti-list-search"></i></button>
+          <button class="btn ic sm" title="Ver buracos deste dia" onclick="gm_histVerDia('${x.chave}')"><i class="ti ti-list-search"></i></button>
         </td></tr>`;
     }).join('');
   }catch(err){ gm_erroRender('h-tb-dia', err, 'o diário'); }
@@ -20738,7 +20755,7 @@ async function gm_histValidarDia(chave){
   const g = grupos.find(x=>x.chave===chave); if(!g) return;
   const alvos = g.furos.filter(f=>gm_furoStatus(f)!=='Validado');
   gm_confirmar('Validar o dia',
-    `Serão validados <b>${alvos.length}</b> furo(s) de <b>${gm_fmtData(g.data)}</b> — ${gm_esc(g.equipe||'sem equipe')}.
+    `Serão validados <b>${alvos.length}</b> buraco(s) de <b>${gm_fmtData(g.data)}</b> — ${gm_esc(g.equipe||'sem equipe')}.
      A partir daí eles passam a contar no relatório do dia. Confirmar?`,
     async()=>{ await gm_histAplicarValidacao(alvos.map(f=>f.id), 'Validado', ''); });
 }
@@ -20746,10 +20763,10 @@ async function gm_histDevolverDia(chave){
   const grupos = await gm_histGrupos();
   const g = grupos.find(x=>x.chave===chave); if(!g) return;
   gm_histAbrirDevolucao(g.furos.map(f=>f.id),
-    `${g.furos.length} furo(s) de ${gm_fmtData(g.data)} — ${g.equipe||'sem equipe'}`);
+    `${g.furos.length} buraco(s) de ${gm_fmtData(g.data)} — ${g.equipe||'sem equipe'}`);
 }
 
-/* ------------------------- Validação por furo --------------------------- */
+/* ------------------------- Validação por buraco --------------------------- */
 async function gm_histFurosFiltrados(){
   const [furos, meds] = await Promise.all([gm_dbGetAll('furos'), gm_dbGetAll('medicoes')]);
   const mapM = new Map(meds.map(m=>[m.id,m]));
@@ -20767,11 +20784,11 @@ async function gm_histFurosFiltrados(){
 async function gm_histRenderFuros(){
   try{
     const lista = await gm_histFurosFiltrados();
-    gm_$('hf-info').textContent = `${lista.length} furo(s) na lista`;
+    gm_$('hf-info').textContent = `${lista.length} buraco(s) na lista`;
     const tb = gm_$('h-tb-furo');
     if(!lista.length){
       tb.innerHTML = `<tr><td colspan="10"><div class="empty"><i class="ti ti-checkbox"></i>
-        Nada aqui — nenhum furo com esses filtros.</div></td></tr>`; return;
+        Nada aqui — nenhum buraco com esses filtros.</div></td></tr>`; return;
     }
     tb.innerHTML = lista.map(f=>{
       const st = gm_furoStatus(f);
@@ -20792,7 +20809,7 @@ async function gm_histRenderFuros(){
           ${st==='Devolvido'&&f.motivoDevolucao?`<div style="font-size:10.5px;color:var(--red);margin-top:3px;max-width:150px">${gm_esc(f.motivoDevolucao)}</div>`:''}</td>
         <td class="ac" style="white-space:nowrap">
           ${st!=='Validado'?`<button class="btn ic sm" title="Validar" onclick="gm_histAplicarValidacao([${f.id}],'Validado','')"><i class="ti ti-check"></i></button>`:''}
-          <button class="btn ic sm" title="Devolver" onclick="gm_histAbrirDevolucao([${f.id}],'furo nº ${f.num}')"><i class="ti ti-arrow-back-up"></i></button>
+          <button class="btn ic sm" title="Devolver" onclick="gm_histAbrirDevolucao([${f.id}],'buraco nº ${f.num}')"><i class="ti ti-arrow-back-up"></i></button>
           <button class="btn ic sm" title="Auditoria" onclick="gm_histAuditoria(${f.id})"><i class="ti ti-history"></i></button>
         </td></tr>`;
     }).join('');
@@ -20808,14 +20825,14 @@ function gm_histSelecionados(){
 }
 function gm_histValidarSelecao(){
   const ids = gm_histSelecionados();
-  if(!ids.length){ gm_alerta('gm-hist-err','Marque ao menos um furo na lista.'); return; }
-  gm_confirmar('Validar furos', `<b>${ids.length}</b> furo(s) passarão a contar no relatório. Confirmar?`,
+  if(!ids.length){ gm_alerta('gm-hist-err','Marque ao menos um buraco na lista.'); return; }
+  gm_confirmar('Validar furos', `<b>${ids.length}</b> buraco(s) passarão a contar no relatório. Confirmar?`,
     ()=>gm_histAplicarValidacao(ids,'Validado',''));
 }
 function gm_histDevolverSelecao(){
   const ids = gm_histSelecionados();
-  if(!ids.length){ gm_alerta('gm-hist-err','Marque ao menos um furo na lista.'); return; }
-  gm_histAbrirDevolucao(ids, `${ids.length} furo(s) selecionado(s)`);
+  if(!ids.length){ gm_alerta('gm-hist-err','Marque ao menos um buraco na lista.'); return; }
+  gm_histAbrirDevolucao(ids, `${ids.length} buraco(s) selecionado(s)`);
 }
 function gm_histAbrirDevolucao(ids, rotulo){
   gm_$('dv-sub').textContent = rotulo;
@@ -20842,12 +20859,12 @@ async function gm_histAplicarValidacao(ids, novoStatus, motivo){
         motivoDevolucao: novoStatus==='Devolvido' ? motivo : ''};
       await gm_dbPut('furos', rec);
       await gm_histLog(novoStatus==='Validado'?'Validou':'Devolveu', 'furo', f.uid,
-        `Furo nº ${f.num} · ${f.rua||''} · ${gm_fmtData(f.data)}`, motivo||'');
+        `Buraco nº ${f.num} · ${f.rua||''} · ${gm_fmtData(f.data)}`, motivo||'');
       n++;
     }
     gm_alerta('hist-ok', novoStatus==='Validado'
-      ? `<b>${n}</b> furo(s) validado(s) — já contam no relatório do dia.`
-      : `<b>${n}</b> furo(s) devolvido(s) para correção. O apontador vê o motivo no celular.`);
+      ? `<b>${n}</b> buraco(s) validado(s) — já contam no relatório do dia.`
+      : `<b>${n}</b> buraco(s) devolvido(s) para correção. O apontador vê o motivo no celular.`);
     await gm_histRender(); gm_dashRender();
     if(gm_syncLigado()) gm_syncAgora(true);
   }catch(err){ gm_alerta('gm-hist-err','Erro ao aplicar a validação: '+gm_esc(err.message||err)); }
@@ -20858,7 +20875,7 @@ async function gm_histAuditoria(furoId){
   const [furos, logs] = await Promise.all([gm_dbGetAll('furos'), gm_dbGetAll('historico')]);
   const f = furos.find(x=>x.id===furoId); if(!f) return;
   const st = gm_furoStatus(f);
-  gm_$('au-tit').innerHTML = `Furo nº ${f.num} — ${gm_esc(f.rua||'')}`;
+  gm_$('au-tit').innerHTML = `Buraco nº ${f.num} — ${gm_esc(f.rua||'')}`;
   gm_$('au-sub').innerHTML = `${gm_fmtData(f.data)} · ${gm_esc(f.servico||'')} · ${gm_esc(f.equipe||'')}
      <span class="st ${gm_ST_CLS[st]}" style="margin-left:6px">${st}</span>`;
   const meus = logs.filter(l=>l.refUid===f.uid).sort((a,b)=>String(b.quando).localeCompare(String(a.quando)));
@@ -20871,7 +20888,7 @@ async function gm_histAuditoria(furoId){
     ${fts.length?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
       ${fts.map((s,i)=>`<div><img src="${s}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;border:1px solid var(--border)">
         <div style="font-size:11px;color:var(--text3);text-align:center;margin-top:3px">${i===0?'Antes':'Depois'}</div></div>`).join('')}
-    </div>`:'<div class="al aw show"><i class="ti ti-photo-off"></i><span>Este furo não tem nenhuma foto anexada.</span></div>'}
+    </div>`:'<div class="al aw show"><i class="ti ti-photo-off"></i><span>Este buraco não tem nenhuma foto anexada.</span></div>'}
     <div class="audrow"><div class="qd">Lançado por</div><div>${gm_esc(f.lancadoPor||'—')}
       <span class="dtag" style="margin-left:6px"><i class="ti ti-${f.origem==='mobile'?'device-mobile':'device-desktop'}"></i>${gm_esc(gm_furoOrigemTxt(f))}</span></div></div>
     <div class="audrow"><div class="qd">Lançado em</div><div>${f._ts?new Date(f._ts).toLocaleString('pt-BR'):'—'}</div></div>
@@ -20968,7 +20985,7 @@ function gm_rfFecharDoc(){
 }
 
 /* As imagens podem vir de duas origens: as antigas ficam dentro do próprio
-   furo; as do celular ficam no Storage e aqui chega só o endereço delas. */
+   buraco; as do celular ficam no Storage e aqui chega só o endereço delas. */
 async function gm_rfMapaFotos(){
   const fs = await gm_dbGetAll('fotos');
   const m = new Map();
@@ -21002,13 +21019,13 @@ async function gm_rfColetaDe(dia, equipe, soVal){
     .sort((a,b)=>(parseInt(a.num)||0)-(parseInt(b.num)||0));
   const mapa = await gm_rfMapaFotos();
   lista = lista.map(f=>({...f, _srcs: gm_furoSrcs(f, mapa)}));
-  if(!lista.length) return {erro:'Nenhum furo nesse recorte.'};
+  if(!lista.length) return {erro:'Nenhum buraco nesse recorte.'};
   const ids = [...new Set(lista.map(f=>f.medicaoId).filter(Boolean))];
   const med = (ids.length === 1) ? (meds.find(m=>m.id===ids[0]) || {}) : {};
   return {med, lista, mistura: ids.length > 1};
 }
 
-/* Seleciona e ordena os furos conforme os parâmetros da tela. */
+/* Seleciona e ordena os buracos conforme os parâmetros da tela. */
 async function gm_rfColeta(){
   const [meds, furos] = await Promise.all([gm_dbGetAll('medicoes'), gm_dbGetAll('furos')]);
   const fdata = gm_$('r-fdata').value;
@@ -21026,8 +21043,8 @@ async function gm_rfColeta(){
   const mapa = await gm_rfMapaFotos();
   lista = lista.map(f=>({...f, _srcs: gm_furoSrcs(f, mapa)}));
   if(!lista.length) return {erro: soVal
-    ? 'Nenhum furo <b>validado</b> com esses parâmetros. Valide os lançamentos em “Histórico e Validação” ou desmarque “somente validados”.'
-    : 'Nenhum furo lançado com esses parâmetros. Lance os furos em “Furos / Serviços” antes de gerar o relatório.'};
+    ? 'Nenhum buraco <b>validado</b> com esses parâmetros. Valide os lançamentos em “Histórico e Validação” ou desmarque “somente validados”.'
+    : 'Nenhum buraco lançado com esses parâmetros. Lance os buracos em “Furos / Serviços” antes de gerar o relatório.'};
   /* O cabeçalho segue os furos: se todos forem da mesma medição, ela aparece;
      se houver mistura ou avulsos, o documento sai sem essa linha. */
   const ids = [...new Set(lista.map(f=>f.medicaoId).filter(Boolean))];
@@ -21035,7 +21052,7 @@ async function gm_rfColeta(){
   return {med, lista, mistura: ids.length > 1};
 }
 
-/* Agrupa os furos em blocos de 2 (padrão do documento: “1 e 2”, “3 e 4”...). */
+/* Agrupa os buracos em blocos de 2 (padrão do documento: “1 e 2”, “3 e 4”...). */
 function gm_rfBlocos(lista){
   const blocos = [];
   for(let i=0;i<lista.length;i+=2) blocos.push(lista.slice(i,i+2));
@@ -21109,7 +21126,7 @@ function gm_rfMontarHTML(med, lista, opts){
     const grid = pag.map(par=>{
       const fotos = [];
       par.forEach(f=>{ const ft = f._srcs || [(f.fotos||[])[0]||null,(f.fotos||[])[1]||null]; fotos.push(ft[0]||null, ft[1]||null); });
-      /* Bloco com um único furo ocupa só uma linha de fotos — nunca imprime linha vazia. */
+      /* Bloco com um único buraco ocupa só uma linha de fotos — nunca imprime linha vazia. */
       const cels = fotos.map(src => src
         ? `<img src="${src}" style="height:${hFoto}mm" alt="">`
         : `<div class="vz" style="height:${hFoto}mm">sem foto</div>`).join('');
@@ -21122,13 +21139,13 @@ function gm_rfMontarHTML(med, lista, opts){
           const cor = devolvido ? '#A32D2D' : '#8A5A00';
           const fundo = devolvido ? 'rgba(163,45,45,.90)' : 'rgba(138,90,0,.90)';
           const txt = devolvido ? 'DEVOLVIDO PARA CORREÇÃO' : 'AGUARDANDO VALIDAÇÃO';
-          const quais = par.length>1 && naoVal.length===1 ? ` (furo ${naoVal[0].num})` : '';
+          const quais = par.length>1 && naoVal.length===1 ? ` (buraco ${naoVal[0].num})` : '';
           tarja = `<div style="position:absolute;top:0;left:0;right:0;background:${fundo};color:#fff;
             font-size:5.8pt;font-weight:700;letter-spacing:.4px;text-align:center;padding:.5mm 0;z-index:2">${txt}${quais}</div>`;
           return `<div class="rfblk" style="position:relative;outline:.6mm solid ${cor};outline-offset:-.3mm">
             ${tarja}<div class="fotos">${cels}</div>
             <table>
-              <tr><td class="lb">Furo</td><td>${gm_esc(gm_rfRotuloFuro(par))}</td></tr>
+              <tr><td class="lb">Buraco</td><td>${gm_esc(gm_rfRotuloFuro(par))}</td></tr>
               <tr><td class="lb">Bairro/Rua</td><td>${gm_esc(gm_rfCampoUnico(par,'rua'))}</td></tr>
               <tr><td class="lb">Serviço</td><td>${gm_esc(gm_rfCampoUnico(par,'servico'))}</td></tr>
             </table></div>`;
@@ -21137,7 +21154,7 @@ function gm_rfMontarHTML(med, lista, opts){
       return `<div class="rfblk">
         <div class="fotos">${cels}</div>
         <table>
-          <tr><td class="lb">Furo</td><td>${gm_esc(gm_rfRotuloFuro(par))}</td></tr>
+          <tr><td class="lb">Buraco</td><td>${gm_esc(gm_rfRotuloFuro(par))}</td></tr>
           <tr><td class="lb">Bairro/Rua</td><td>${gm_esc(gm_rfCampoUnico(par,'rua'))}</td></tr>
           <tr><td class="lb">Serviço</td><td>${gm_esc(gm_rfCampoUnico(par,'servico'))}</td></tr>
         </table>
@@ -21180,10 +21197,10 @@ async function gm_rfPreview(){
     const nFotos = r.lista.reduce((s,f)=>s+(f._srcs||[]).filter(Boolean).length,0);
     const semFoto = r.lista.filter(f=>!(f._srcs||[]).filter(Boolean).length).length;
     const naoVal = r.lista.filter(f=>gm_furoStatus(f)!=='Validado').length;
-    gm_alerta('rf-info', (r.mistura?'<b style="color:var(--amber)">Atenção: este documento está juntando furos de medições diferentes.</b> ':'') +
-      `<b>${r.lista.length}</b> furos · <b>${blocos}</b> blocos · <b>${nFotos}</b> fotos · <b>${paginas}</b> página(s) A4.` +
-      (naoVal?` <span style="color:var(--amber)"><b>${naoVal}</b> furo(s) ainda não validado(s) — saem marcados no documento.</span>`:' Todos os furos estão validados.') +
-      (semFoto?` <span style="color:var(--red)">${semFoto} furo(s) sem nenhuma foto anexada.</span>`:''), 0);
+    gm_alerta('rf-info', (r.mistura?'<b style="color:var(--amber)">Atenção: este documento está juntando buracos de medições diferentes.</b> ':'') +
+      `<b>${r.lista.length}</b> buracos · <b>${blocos}</b> blocos · <b>${nFotos}</b> fotos · <b>${paginas}</b> página(s) A4.` +
+      (naoVal?` <span style="color:var(--amber)"><b>${naoVal}</b> buraco(s) ainda não validado(s) — saem marcados no documento.</span>`:' Todos os buracos estão validados.') +
+      (semFoto?` <span style="color:var(--red)">${semFoto} buraco(s) sem nenhuma foto anexada.</span>`:''), 0);
 
     const htmlCompleto = gm_rfMontarHTML(r.med, r.lista, opts);
     const partes = htmlCompleto.split('<div class="rfpage">').filter(Boolean);
@@ -21208,10 +21225,10 @@ async function gm_rfAbrirImpressao(){
 
 
 /* ====================================================================== */
-/*        MEDIÇÃO DO DIA — total por equipe, detalhado furo a furo         */
+/*        MEDIÇÃO DO DIA — total por equipe, detalhado buraco a buraco         */
 /* ====================================================================== */
 
-/* A área de um furo vem das dimensões digitadas em campo. Como há foto do
+/* A área de um buraco vem das dimensões digitadas em campo. Como há foto do
    antes e do depois, a base do cálculo é escolhida na tela: por padrão o
    buraco (antes), que é o que a equipe marca e numera na rua. */
 function gm_furoMedida(fotosDoFuro, base){
@@ -21241,7 +21258,7 @@ function gm_medDiaLimpar(){
   gm_medDiaRender();
 }
 
-/* Monta a estrutura: dia → equipe → furos. É esta estrutura que vira a medição. */
+/* Monta a estrutura: dia → equipe → buracos. É esta estrutura que vira a medição. */
 async function gm_medDiaDados(){
   const [furos, fotos, meds, mapR] = await Promise.all([gm_dbGetAll('furos'), gm_dbGetAll('fotos'), gm_dbGetAll('medicoes'), gm_relMapa()]);
   const mapM = new Map(meds.map(m=>[m.id,m]));
@@ -21277,7 +21294,7 @@ async function gm_medDiaDados(){
                       _rel: rel, _corr: !!(rel && rel.corrigido && !rel.conferido) || !!f.corrigidoEmCampo});
   });
 
-  /* ordena: dia mais recente primeiro, equipe em ordem, furo por número */
+  /* ordena: dia mais recente primeiro, equipe em ordem, buraco por número */
   const lista = [...dias.entries()]
     .sort((a,b)=>String(b[0]).localeCompare(String(a[0])))
     .map(([dia, eqs])=>{
@@ -21304,7 +21321,7 @@ async function gm_medDiaDados(){
   return {lista, base};
 }
 
-/* detalhe furo a furo de uma linha da lista — abre embaixo da própria linha */
+/* detalhe buraco a buraco de uma linha da lista — abre embaixo da própria linha */
 let gm_MD_LINHAS = [];
 function gm_medDiaDet(i){
   const tr = gm_$('mdd-'+i); if(!tr) return;
@@ -21313,7 +21330,7 @@ function gm_medDiaDet(i){
 function gm_medDiaDetalhe(e){
   return `<div style="overflow-x:auto"><table class="dt" style="font-size:12px;margin:0">
     <thead><tr>
-      <th class="ac">Furo</th><th>Bairro / Rua</th><th>Serviço</th>
+      <th class="ac">Buraco</th><th>Bairro / Rua</th><th>Serviço</th>
       <th class="ar">Larg. (m)</th><th class="ar">Compr. (m)</th><th class="ar">Esp. (cm)</th>
       <th class="ar">Área (m²)</th><th class="ar">Volume (m³)</th>
       <th class="ac">Fotos</th><th class="ac">Situação</th>
@@ -21341,7 +21358,7 @@ function gm_medDiaDetalhe(e){
     </tbody></table></div>
     <div style="padding:9px 16px;font-size:12px;color:var(--text2);display:flex;gap:14px;flex-wrap:wrap">
       ${Object.entries(e.porServico).map(([s,v])=>
-        `<span><b>${gm_esc(s)}</b>: ${v.furos} furo(s) · ${gm_nBR(v.area,2)} m²</span>`).join('')}
+        `<span><b>${gm_esc(s)}</b>: ${v.furos} buraco(s) · ${gm_nBR(v.area,2)} m²</span>`).join('')}
     </div>`;
 }
 
@@ -21368,14 +21385,14 @@ async function gm_medDiaRender(){
 
     gm_$('md-kpis').innerHTML =
       gm_kpi('Dias de serviço', lista.length, '', 'bl') +
-      gm_kpi('Furos medidos', totFuros, semMed?`${semMed} sem dimensão`:'todos com dimensão', semMed?'am':'gn') +
+      gm_kpi('Buracos medidos', totFuros, semMed?`${semMed} sem dimensão`:'todos com dimensão', semMed?'am':'gn') +
       gm_kpi('Área total', gm_nBR(totArea,2)+' m²', 'base: '+(base==='depois'?'foto do depois':base==='maior'?'a maior':'foto do antes'), 'gn') +
       gm_kpi('Volume total', gm_nBR(totVol,3)+' m³', '', 'pu') +
       gm_kpi('Equipes', Object.keys(porEquipe).length, '', 'bl');
 
     if(!lista.length){
       gm_$('md-corpo').innerHTML = `<div class="card"><div class="empty"><i class="ti ti-calculator-off"></i>
-        Nenhum furo lançado com esses filtros.</div></div>`;
+        Nenhum buraco lançado com esses filtros.</div></div>`;
       return;
     }
 
@@ -21383,8 +21400,8 @@ async function gm_medDiaRender(){
       <div class="card">
         <div class="sh"><i class="ti ti-sum"></i>Consolidado do período — por equipe</div>
         <table class="dt"><thead><tr>
-          <th>Equipe</th><th class="ac">Dias</th><th class="ac">Furos</th>
-          <th class="ar">Área (m²)</th><th class="ar">Volume (m³)</th><th class="ar">Média por furo (m²)</th>
+          <th>Equipe</th><th class="ac">Dias</th><th class="ac">Buracos</th>
+          <th class="ar">Área (m²)</th><th class="ar">Volume (m³)</th><th class="ar">Média por buraco (m²)</th>
         </tr></thead><tbody>
         ${Object.entries(porEquipe).sort((a,b)=>b[1].area-a[1].area).map(([eq,v])=>`
           <tr><td><b>${gm_esc(eq)}</b></td><td class="ac">${v.dias}</td><td class="ac">${v.furos}</td>
@@ -21430,7 +21447,7 @@ async function gm_medDiaRender(){
         <td class="ac">${e.fotos?`<b style="color:var(--green)">${e.fotos}</b>`:'<span style="color:var(--red)">—</span>'}</td>
         <td class="ac"><span class="st ${gm_ST_CLS[st]}">${st}</span></td>
         <td class="ac" style="white-space:nowrap">
-          <button class="btn ic sm" title="Ver os furos desta linha" onclick="gm_medDiaDet(${i})"><i class="ti ti-list-details"></i></button>
+          <button class="btn ic sm" title="Ver os buracos desta linha" onclick="gm_medDiaDet(${i})"><i class="ti ti-list-details"></i></button>
           <button class="btn ic sm" title="Editar os furos" onclick="gm_abrirEditor('${e.dia}','${eqA}')"><i class="ti ti-pencil"></i></button>
           <button class="btn ic sm" title="Imprimir a medição + o relatório fotográfico" onclick="gm_imprimirCompleto('${e.dia}','${eqA}')"><i class="ti ti-printer"></i></button>
         </td></tr>
@@ -21441,7 +21458,7 @@ async function gm_medDiaRender(){
     const tabela = `
       <div class="card tw">
         <table class="dt"><thead><tr>
-          <th>Cód.</th><th>Data</th><th>Equipe</th><th>Serviço</th><th class="ac">Furos</th>
+          <th>Cód.</th><th>Data</th><th>Equipe</th><th>Serviço</th><th class="ac">Buracos</th>
           <th class="ar">Área (m²)</th><th class="ar">Volume (m³)</th>
           <th class="ac">Fotos</th><th class="ac">Situação</th><th class="ac">Ações</th>
         </tr></thead><tbody>${linhas.map(linhaHTML).join('')}
@@ -21460,7 +21477,7 @@ async function gm_medDiaRender(){
 
 /* ------------------------------ impressão ------------------------------ */
 /* Reproduz no papel o mesmo quadro que aparece na tela: faixa do dia com os
-   totais, faixa da equipe e a tabela furo a furo com o subtotal. */
+   totais, faixa da equipe e a tabela buraco a buraco com o subtotal. */
 async function gm_medDiaImprimir(soDia, soEquipe){
   gm_limpaAlertas('md-err','md-ok');
   const paginas = await gm_medDiaPaginas(soDia, soEquipe);
@@ -21494,7 +21511,7 @@ async function gm_medDiaPaginas(soDia, soEquipe){
     if(soDia)    dados = dados.filter(d=>d.dia===soDia);
     if(soEquipe) dados = dados.map(d=>({...d, equipes:d.equipes.filter(e=>e.equipe===soEquipe)}))
                              .filter(d=>d.equipes.length);
-    if(!dados.length){ gm_alerta('md-err','Nenhum furo para medir nesse recorte.'); return null; }
+    if(!dados.length){ gm_alerta('md-err','Nenhum buraco para medir nesse recorte.'); return null; }
     dados = dados.map(d=>({...d,
       furos: d.equipes.reduce((s,e)=>s+e.furos.length,0),
       area:  d.equipes.reduce((s,e)=>s+e.area,0),
@@ -21542,19 +21559,19 @@ async function gm_medDiaPaginas(soDia, soEquipe){
     const faixaDia = d=>`
       <div style="background:#1C1F26;color:#fff;padding:4px 8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:0">
         <b style="font-size:10pt">Medição do dia ${gm_fmtData(d.dia)}</b>
-        <span style="font-size:8pt">${d.furos} furo(s) · <b>${gm_nBR(d.area,2)} m²</b> · ${gm_nBR(d.vol,3)} m³</span>
+        <span style="font-size:8pt">${d.furos} buraco(s) · <b>${gm_nBR(d.area,2)} m²</b> · ${gm_nBR(d.vol,3)} m³</span>
       </div>`;
     const faixaEq = e=>`
       <div style="background:#EEF0F4;padding:3.5px 8px;display:flex;justify-content:space-between;align-items:center;border:.4px solid #9AA0A8;border-top:0">
         <span style="font-size:9pt"><b>${gm_esc(e.equipe)}</b>
           ${e.pendentes ? `<span style="font-size:7pt;color:#7A4A0A">· ${e.pendentes} a validar</span>`
                         : `<span style="font-size:7pt;color:#2D7A3A">· tudo validado</span>`}</span>
-        <span style="font-size:8.5pt">${e.furos.length} furos · <b>${gm_nBR(e.area,2)} m²</b> · ${gm_nBR(e.vol,3)} m³</span>
+        <span style="font-size:8.5pt">${e.furos.length} buracos · <b>${gm_nBR(e.area,2)} m²</b> · ${gm_nBR(e.vol,3)} m³</span>
       </div>`;
     const tabelaEq = e=>`
       <table style="width:100%;border-collapse:collapse;margin-bottom:5mm">
         <thead><tr>
-          <th style="${th}">FURO</th><th style="${th};text-align:left">BAIRRO / RUA</th>
+          <th style="${th}">BURACO</th><th style="${th};text-align:left">BAIRRO / RUA</th>
           <th style="${th};text-align:left">SERVIÇO</th>
           <th style="${th};text-align:right">LARG. (M)</th><th style="${th};text-align:right">COMPR. (M)</th>
           <th style="${th};text-align:right">ESP. (CM)</th><th style="${th};text-align:right">ÁREA (M²)</th>
@@ -21578,7 +21595,7 @@ async function gm_medDiaPaginas(soDia, soEquipe){
           <td colspan="2" style="${td}"></td></tr>
         </tbody></table>
       <div style="font-size:7pt;margin:-3mm 0 5mm">
-        ${Object.entries(e.porServico).map(([s,v])=>`<b>${gm_esc(s)}</b>: ${v.furos} furo(s) · ${gm_nBR(v.area,2)} m² &nbsp;&nbsp;`).join('')}
+        ${Object.entries(e.porServico).map(([s,v])=>`<b>${gm_esc(s)}</b>: ${v.furos} buraco(s) · ${gm_nBR(v.area,2)} m² &nbsp;&nbsp;`).join('')}
       </div>`;
 
     let paginas = '';
@@ -21589,7 +21606,7 @@ async function gm_medDiaPaginas(soDia, soEquipe){
         ${cab('RESUMO DA MEDIÇÃO')}
         <table style="width:100%;border-collapse:collapse;margin-bottom:5mm">
           <thead><tr>
-            <th style="${th};text-align:left">EQUIPE</th><th style="${th}">DIAS</th><th style="${th}">FUROS</th>
+            <th style="${th};text-align:left">EQUIPE</th><th style="${th}">DIAS</th><th style="${th}">BURACOS</th>
             <th style="${th};text-align:right">ÁREA (M²)</th><th style="${th};text-align:right">VOLUME (M³)</th>
             <th style="${th};text-align:right">MÉDIA/FURO (M²)</th>
           </tr></thead><tbody>
@@ -21642,7 +21659,7 @@ async function gm_medDiaPlanilha(){
   gm_limpaAlertas('md-err','md-ok');
   try{
     const {lista, base} = await gm_medDiaDados();
-    if(!lista.length){ gm_alerta('md-err','Nenhum furo para exportar com esses filtros.'); return; }
+    if(!lista.length){ gm_alerta('md-err','Nenhum buraco para exportar com esses filtros.'); return; }
     const detalhe = [];
     lista.forEach(d=>d.equipes.forEach(e=>e.furos.forEach(x=>{
       detalhe.push({
@@ -21660,7 +21677,7 @@ async function gm_medDiaPlanilha(){
     lista.forEach(d=>d.equipes.forEach(e=>porDiaEquipe.push({
       'Data': gm_fmtData(d.dia), 'Equipe': e.equipe, 'Furos': e.furos.length,
       'Área (m²)': +e.area.toFixed(2), 'Volume (m³)': +e.vol.toFixed(3),
-      'Média por furo (m²)': e.furos.length?+(e.area/e.furos.length).toFixed(2):'',
+      'Média por buraco (m²)': e.furos.length?+(e.area/e.furos.length).toFixed(2):'',
       'A validar': e.pendentes, 'Sem dimensão': e.semMedida
     })));
     const porEquipe = {};
@@ -21674,13 +21691,13 @@ async function gm_medDiaPlanilha(){
     const consolidado = Object.entries(porEquipe).map(([eq,v])=>({
       'Equipe':eq, 'Dias':v.dias, 'Furos':v.furos,
       'Área (m²)':+v.area.toFixed(2), 'Volume (m³)':+v.vol.toFixed(3),
-      'Média por furo (m²)': v.furos?+(v.area/v.furos).toFixed(2):''
+      'Média por buraco (m²)': v.furos?+(v.area/v.furos).toFixed(2):''
     }));
     consolidado.push({'Equipe':'TOTAL GERAL','Dias':lista.length,
       'Furos':consolidado.reduce((s,r)=>s+r['Furos'],0),
       'Área (m²)':+consolidado.reduce((s,r)=>s+r['Área (m²)'],0).toFixed(2),
       'Volume (m³)':+consolidado.reduce((s,r)=>s+r['Volume (m³)'],0).toFixed(3),
-      'Média por furo (m²)':''});
+      'Média por buraco (m²)':''});
 
     const nome = 'Medicao_RRBarros_'+gm_hoje().replace(/-/g,'');
     try{
@@ -21691,7 +21708,7 @@ async function gm_medDiaPlanilha(){
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detalhe),      'Detalhe dos furos');
       const buf = XLSX.write(wb,{bookType:'xlsx', type:'array'});
       gm_baixarArquivo(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), nome+'.xlsx');
-      gm_alerta('md-ok', `Planilha da medição gerada · <b>${detalhe.length}</b> furo(s) · área total <b>${gm_nBR(lista.reduce((s,d)=>s+d.area,0),2)} m²</b>.`);
+      gm_alerta('md-ok', `Planilha da medição gerada · <b>${detalhe.length}</b> buraco(s) · área total <b>${gm_nBR(lista.reduce((s,d)=>s+d.area,0),2)} m²</b>.`);
     }catch(e){
       const cab2 = Object.keys(detalhe[0]);
       const csv = '﻿' + [cab2.join(';')].concat(detalhe.map(l=>cab2.map(k=>gm_csvEscapa(l[k])).join(';'))).join('\n');
@@ -21722,7 +21739,7 @@ function gm_baixarArquivo(blob, nome){
   setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
 }
 /* Uma linha por foto (com as dimensões medidas em campo) e um resumo por
-   furo — é a planilha que fecha a medição. */
+   buraco — é a planilha que fecha a medição. */
 async function gm_rfPlanilha(){
   gm_limpaAlertas('gm-rf-err','gm-rf-ok');
   try{
@@ -21785,7 +21802,7 @@ async function gm_rfPlanilha(){
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resumo), 'Resumo por furo');
       const buf = XLSX.write(wb,{bookType:'xlsx', type:'array'});
       gm_baixarArquivo(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), base+'.xlsx');
-      gm_alerta('gm-rf-ok', `Planilha gerada com <b>${linhas.length}</b> linha(s) de foto e <b>${resumo.length-1}</b> furo(s). Área total: <b>${totalArea.toFixed(2)} m²</b>.`);
+      gm_alerta('gm-rf-ok', `Planilha gerada com <b>${linhas.length}</b> linha(s) de foto e <b>${resumo.length-1}</b> buraco(s). Área total: <b>${totalArea.toFixed(2)} m²</b>.`);
     }catch(e){
       const cab = Object.keys(linhas[0]);
       const csv = '\ufeff' + [cab.join(';')].concat(linhas.map(l=>cab.map(k=>gm_csvEscapa(l[k])).join(';'))).join('\n');
@@ -21806,13 +21823,13 @@ function gm_relCod(r){
   const d = String(r.data||'').split('-');
   return 'R' + (d[2]||'') + (d[1]||'') + (d[0]||'').slice(2) + '-' + (r.seq||1);
 }
-/* Furo lançado pelo computador também pertence a um relatório do dia/equipe.
+/* Buraco lançado pelo computador também pertence a um relatório do dia/equipe.
    O uid é montado pela data e pela equipe, então os dois lados chegam ao mesmo. */
 async function gm_relMigrar(){
   const furos = await gm_dbGetAll('furos');
   const existentes = await gm_dbGetAll('relatorios');
   const jaTem = new Set(existentes.map(r=>r.uid));
-  /* furo sem relatório, ou apontando para um relatório que ainda não chegou */
+  /* buraco sem relatório, ou apontando para um relatório que ainda não chegou */
   const orfaos = furos.filter(f=>f.data && (!f.relatorioUid || !jaTem.has(f.relatorioUid)));
   if(!orfaos.length) return 0;
   for(const f of orfaos){
@@ -21854,7 +21871,7 @@ async function gm_pintarCorrigidos(){
         ${r.corrigidoEm?'em '+new Date(r.corrigidoEm).toLocaleString('pt-BR'):''}</span>
       <span style="margin-left:auto;display:flex;gap:6px">
         <button class="btn sm" onclick="gm_imprimirCompleto('${r.data}','${gm_jsArg(r.equipe||'')}')"><i class="ti ti-printer"></i>Ver</button>
-        <button class="btn sm bgo" onclick="gm_abrirEditor('${r.data}','${gm_jsArg(r.equipe||'')}')"><i class="ti ti-edit"></i>Conferir os furos</button>
+        <button class="btn sm bgo" onclick="gm_abrirEditor('${r.data}','${gm_jsArg(r.equipe||'')}')"><i class="ti ti-edit"></i>Conferir os buracos</button>
         <button class="btn sm bg" onclick="gm_relConferir('${r.uid}')"><i class="ti ti-check"></i>Marcar conferido</button>
       </span>
     </div>`).join('');
@@ -21862,7 +21879,7 @@ async function gm_pintarCorrigidos(){
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
         <i class="ti ti-pencil-exclamation" style="font-size:20px;color:var(--amber)"></i>
         <b style="font-size:14.5px">${lista.length} relatório(s) corrigido(s) pelo fiscal em campo</b>
-        <span style="font-size:12.5px;color:var(--text2)">os furos voltaram para conferência</span>
+        <span style="font-size:12.5px;color:var(--text2)">os buracos voltaram para conferência</span>
         <button class="btn sm" style="margin-left:auto" onclick="gm_relConferirTodos()"><i class="ti ti-checks"></i>Marcar todos como conferidos</button>
       </div>${linhas}
       ${lista.length>8?`<div style="font-size:12px;color:var(--text2);padding-top:7px">e mais ${lista.length-8}...</div>`:''}
@@ -21895,7 +21912,7 @@ function gm_rfOrdem(){
   gm_rfLista();
 }
 function gm_rfCodigo(f, med){
-  /* Furo sem medição sai como AV (avulso) até o gestor encaixá-lo. */
+  /* Buraco sem medição sai como AV (avulso) até o gestor encaixá-lo. */
   const m = (med && med.numero) ? String(med.numero) : 'AV';
   return `${m}-${String(f.num||0).padStart(4,'0')}`;
 }
@@ -21944,7 +21961,7 @@ async function gm_rfListaFiltrada(){
   return lista;
 }
 /* A lista é por RELATÓRIO: uma linha por documento (dia + equipe), com todas
-   as fotos daquele envio somadas. O detalhe furo a furo abre dentro da linha. */
+   as fotos daquele envio somadas. O detalhe buraco a buraco abre dentro da linha. */
 function gm_rfAgruparRelatorios(furos){
   const g = new Map();
   furos.forEach(f=>{
@@ -21985,7 +22002,7 @@ function gm_rfAgruparRelatorios(furos){
 }
 function gm_rfRelDetalhe(l){
   return `<div style="overflow-x:auto;background:var(--bg2)"><table class="dt" style="font-size:12px;margin:0">
-    <thead><tr><th class="ac">Furo</th><th>Bairro / Rua</th><th>Serviço</th>
+    <thead><tr><th class="ac">Buraco</th><th>Bairro / Rua</th><th>Serviço</th>
       <th class="ac">Fotos</th><th class="ac">Situação</th><th class="ac">Ações</th></tr></thead><tbody>
     ${l.furos.map(x=>{
       const st = gm_furoStatus(x);
@@ -22016,7 +22033,7 @@ async function gm_rfLista(){
     const extra = areaT ? ` · área medida: <b>${areaT.toFixed(2)} m²</b>` : '';
     gm_$('rl-info').innerHTML = (linhas.length>LIM
       ? `Mostrando <b>${LIM}</b> de <b>${linhas.length}</b> relatórios. Use a busca e os filtros para achar um.`
-      : `<b>${linhas.length}</b> relatório(s) · <b>${furos.length}</b> furo(s)`) + extra;
+      : `<b>${linhas.length}</b> relatório(s) · <b>${furos.length}</b> buraco(s)`) + extra;
     const tb = gm_$('rl-tb');
     if(!mostra.length){
       tb.innerHTML = `<tr><td colspan="11"><div class="empty"><i class="ti ti-camera-off"></i>
@@ -22028,7 +22045,7 @@ async function gm_rfLista(){
         <td class="ac"><input type="checkbox" class="rl-ck" value="${l.ids.join(',')}"></td>
         <td><b>${gm_esc(l.cod)}</b>
           <div class="dtag" style="margin-top:2px"><i class="ti ti-${l.origem==='celular'?'device-mobile':'device-desktop'}"></i>${l.origem}</div>
-          <div class="dtag" style="margin-top:2px"><i class="ti ti-map-pin"></i>${l.furos.length} furo(s)</div>
+          <div class="dtag" style="margin-top:2px"><i class="ti ti-map-pin"></i>${l.furos.length} buraco(s)</div>
           ${l.rel && l.rel.anexado ? `<div class="dtag" style="margin-top:2px;background:#E4F3E8;color:#1D6B33"><i class="ti ti-paperclip"></i>anexado à ${l.med?l.med.numero+'ª':''} medição</div>`:''}
           ${l.corr?`<div class="dtag" style="margin-top:2px;background:#FDF0D5;color:#8A5A00"><i class="ti ti-pencil"></i>corrigido pelo fiscal</div>`:''}</td>
         <td>${gm_fmtData(l.data)}</td>
@@ -22041,8 +22058,8 @@ async function gm_rfLista(){
         <td class="ac"><span class="st ${gm_ST_CLS[l.st]}">${l.st}</span></td>
         <td class="ac" style="white-space:nowrap">
           ${l.pendentes.length?`<button class="btn sm bg" onclick="gm_rfValidarRel([${l.pendentes.join(',')}])"><i class="ti ti-check"></i>Validar</button>`:''}
-          <button class="btn ic sm" title="Ver os furos deste relatório" onclick="gm_rfRelDet(${i})"><i class="ti ti-list-details"></i></button>
-          <button class="btn ic sm" title="Editar os furos deste relatório" onclick="gm_abrirEditor('${l.data}','${eqA}')"><i class="ti ti-pencil"></i></button>
+          <button class="btn ic sm" title="Ver os buracos deste relatório" onclick="gm_rfRelDet(${i})"><i class="ti ti-list-details"></i></button>
+          <button class="btn ic sm" title="Editar os buracos deste relatório" onclick="gm_abrirEditor('${l.data}','${eqA}')"><i class="ti ti-pencil"></i></button>
           <button class="btn ic sm" title="Imprimir a medição + o relatório fotográfico" onclick="gm_imprimirCompleto('${l.data}','${eqA}')"><i class="ti ti-printer"></i></button>
           <button class="btn ic sm" title="Abrir a prévia do documento" onclick="gm_rfImprimirRel('${l.data}','${eqA}')"><i class="ti ti-eye"></i></button>
           <button class="btn ic sm" style="color:var(--red)" title="Excluir o relatório inteiro" onclick="gm_rfExcluirRel('${gm_esc(l.cod)}',[${l.ids.join(',')}])"><i class="ti ti-trash"></i></button>
@@ -22055,8 +22072,8 @@ function gm_rfRelDet(i){
   const tr = gm_$('rld-'+i); if(!tr) return;
   tr.style.display = (tr.style.display==='none') ? '' : 'none';
 }
-/* Validar é o momento em que o relatório passa a valer: os furos contam e o
-   documento fica ANEXADO À MEDIÇÃO — a mesma dos furos, ou a que está aberta
+/* Validar é o momento em que o relatório passa a valer: os buracos contam e o
+   documento fica ANEXADO À MEDIÇÃO — a mesma dos buracos, ou a que está aberta
    no escritório quando eles vieram avulsos do campo. */
 async function gm_relMedicaoAlvo(furosDoRel){
   const meds = await gm_dbGetAll('medicoes');
@@ -22093,7 +22110,7 @@ async function gm_relAnexarMedicao(ids){
 }
 function gm_rfValidarRel(ids){
   gm_confirmar('Validar relatório',
-    `<b>${ids.length}</b> furo(s) deste relatório passam a contar e o documento é
+    `<b>${ids.length}</b> buraco(s) deste relatório passam a contar e o documento é
      <b>anexado à medição</b>. Confirmar?`,
     async ()=>{
       await gm_histAplicarValidacao(ids,'Validado','');
@@ -22125,11 +22142,11 @@ async function gm_rfExcluirRel(cod, ids){
   const uids = new Set(furos.filter(f=>ids.includes(f.id)).map(f=>f.uid));
   const nF = fotos.filter(x=>uids.has(x.furoUid)).length;
   gm_confirmar('Excluir relatório',
-    `O relatório <b>${gm_esc(cod)}</b>, seus <b>${ids.length}</b> furo(s)${nF?` e <b>${nF}</b> foto(s)`:''}
+    `O relatório <b>${gm_esc(cod)}</b>, seus <b>${ids.length}</b> buraco(s)${nF?` e <b>${nF}</b> foto(s)`:''}
      serão apagados aqui e nos celulares na próxima sincronização. <b>Não dá para desfazer.</b> Continuar?`,
     async ()=>{
       const n = await gm_rfExcluirFuros(ids);
-      gm_alerta('gm-rf-ok',`Relatório <b>${gm_esc(cod)}</b> excluído (${n} furo(s)).`);
+      gm_alerta('gm-rf-ok',`Relatório <b>${gm_esc(cod)}</b> excluído (${n} buraco(s)).`);
       await gm_rfRefresh();
       if(gm_syncLigado()) gm_syncAgora(true);
     });
@@ -22147,7 +22164,7 @@ function gm_rfValidarSel(){
   gm_limpaAlertas('gm-rf-err','gm-rf-ok');
   if(!ids.length){ gm_alerta('gm-rf-err','Marque pelo menos um registro na lista.'); return; }
   gm_confirmar('Validar selecionados',
-    `<b>${ids.length}</b> furo(s) passam a contar e os relatórios deles ficam <b>anexados à medição</b>. Confirmar?`,
+    `<b>${ids.length}</b> buraco(s) passam a contar e os relatórios deles ficam <b>anexados à medição</b>. Confirmar?`,
     async ()=>{
       await gm_histAplicarValidacao(ids,'Validado','');
       const furos = await gm_dbGetAll('furos');
@@ -22160,8 +22177,8 @@ function gm_rfValidarSel(){
       for(const [,lote] of porRel) med = (await gm_relAnexarMedicao(lote)) || med;
       gm_limpaAlertas('gm-rf-err','gm-rf-ok');
       gm_alerta('gm-rf-ok', med
-        ? `<b>${ids.length}</b> furo(s) validados e anexados à <b>${med.numero}ª Medição</b>.`
-        : `<b>${ids.length}</b> furo(s) validados.`);
+        ? `<b>${ids.length}</b> buraco(s) validados e anexados à <b>${med.numero}ª Medição</b>.`
+        : `<b>${ids.length}</b> buraco(s) validados.`);
       await gm_rfRefresh();
       if(gm_syncLigado()) gm_syncAgora(true);
     });
@@ -22180,7 +22197,7 @@ async function gm_rfImprimirDe(id){
     gm_$('rf-dia-cab').scrollIntoView({behavior:'smooth', block:'start'});
   }, 250);
 }
-/* Excluir apaga o furo, as fotos dele e avisa a nuvem — some dos dois lados.
+/* Excluir apaga o buraco, as fotos dele e avisa a nuvem — some dos dois lados.
    A imagem já enviada continua guardada no depósito, mas nada mais aponta
    para ela: o registro deixa de existir no sistema e no aplicativo. */
 async function gm_rfExcluirFuros(ids){
@@ -22189,7 +22206,7 @@ async function gm_rfExcluirFuros(ids){
   for(const id of ids){
     const f = furos.find(x=>x.id===id); if(!f) continue;
     for(const ft of fotos.filter(x=>x.furoUid===f.uid)) await gm_dbDelete('fotos', ft.id);
-    await gm_histLog('Excluiu furo','furo', f.uid, `Furo ${f.num} · ${gm_fmtData(f.data)} · ${f.equipe||''}`, '');
+    await gm_histLog('Excluiu furo','furo', f.uid, `Buraco ${f.num} · ${gm_fmtData(f.data)} · ${f.equipe||''}`, '');
     await gm_dbDelete('furos', id);
     n++;
   }
@@ -22200,7 +22217,7 @@ async function gm_rfExcluir(id){
   const f = furos.find(x=>x.id===id); if(!f) return;
   const fotos = (await gm_dbGetAll('fotos')).filter(x=>x.furoUid===f.uid).length;
   gm_confirmar('Excluir registro',
-    `O furo <b>${f.num}</b> de <b>${gm_fmtData(f.data)}</b>${f.equipe?` · ${gm_esc(f.equipe)}`:''}
+    `O buraco <b>${f.num}</b> de <b>${gm_fmtData(f.data)}</b>${f.equipe?` · ${gm_esc(f.equipe)}`:''}
      ${fotos?`e as <b>${fotos}</b> foto(s) dele `:''}serão apagados aqui e nos celulares na próxima
      sincronização. <b>Não dá para desfazer.</b> Continuar?`,
     async ()=>{
@@ -22268,7 +22285,7 @@ async function gm_rfLoteAplicar(){
     }
     await gm_dbPut('furos', novo); n++;
   }
-  await gm_histLog('Preencheu em lote','furo', null, `${n} furo(s) alterados`, '');
+  await gm_histLog('Preencheu em lote','furo', null, `${n} buraco(s) alterados`, '');
   gm_$('lote-modal').style.display='none';
   gm_alerta('gm-rf-ok', `<b>${n}</b> registro(s) atualizados.`);
   await gm_rfRefresh();
@@ -22298,7 +22315,7 @@ async function gm_rfPintarCabDia(r){
 let gm_ED_DIA = '', gm_ED_EQ = '';
 async function gm_abrirEditor(dia, equipe){
   gm_ED_DIA = dia || ''; gm_ED_EQ = equipe || '';
-  gm_$('ed-tit').textContent = gm_ED_DIA ? `Furos de ${gm_fmtData(gm_ED_DIA)}` : 'Furos lançados';
+  gm_$('ed-tit').textContent = gm_ED_DIA ? `Buracos de ${gm_fmtData(gm_ED_DIA)}` : 'Buracos lançados';
   gm_$('ed-sub').textContent = gm_ED_EQ ? gm_ED_EQ : 'todas as equipes do dia';
   gm_limpaAlertas('rf-ed-ok','rf-ed-err');
   await gm_rfEdRender();
@@ -22324,7 +22341,7 @@ async function gm_rfEdRender(){
     const tb = gm_$('rf-ed-tb');
     if(!lista.length){
       tb.innerHTML = `<tr><td colspan="13"><div class="empty"><i class="ti ti-pencil-off"></i>
-        Nenhum furo neste dia. Use <b>Adicionar furo neste dia</b> para lançar manualmente.</div></td></tr>`;
+        Nenhum buraco neste dia. Use <b>Adicionar buraco neste dia</b> para lançar manualmente.</div></td></tr>`;
       gm_$('rf-ed-info').textContent = '';
       return;
     }
@@ -22357,8 +22374,8 @@ async function gm_rfEdRender(){
       const p = porFuro.get(f.uid) || {};
       return s + (gm_furoMedida([p.antes,p.depois].filter(Boolean),'antes').area||0);
     },0);
-    gm_$('rf-ed-info').innerHTML = `<b>${lista.length}</b> furo(s) neste dia · área somada <b>${gm_nBR(area,2)} m²</b>`;
-  }catch(err){ gm_erroRender('rf-ed-tb', err, 'os furos do dia'); }
+    gm_$('rf-ed-info').innerHTML = `<b>${lista.length}</b> buraco(s) neste dia · área somada <b>${gm_nBR(area,2)} m²</b>`;
+  }catch(err){ gm_erroRender('rf-ed-tb', err, 'os buracos do dia'); }
 }
 /* O editor pode estar aberto a partir de duas telas: atualiza a que estiver visível. */
 async function gm_edAtualizarTelas(){
@@ -22377,14 +22394,14 @@ async function gm_rfEdCampo(uid, campo, valor){
     if(campo==='num'){
       const fts = (await gm_dbGetAll('fotos')).filter(x=>x.furoUid===uid);
       for(const ft of fts) await gm_dbPut('fotos', {...ft, furoNum:novo.num,
-        rotulo:`Furo ${novo.num} ${ft.tipo==='antes'?'Antes':'Depois'}`});
+        rotulo:`Buraco ${novo.num} ${ft.tipo==='antes'?'Antes':'Depois'}`});
     }
     await gm_rfEdRender(); await gm_edAtualizarTelas();
     if(gm_syncLigado()) gm_syncAgora(true);
   }catch(err){ gm_alerta('rf-ed-err','Não deu para salvar: '+gm_esc(err.message||err)); }
 }
 /* Grava a dimensão na foto correspondente; se a foto ainda não existe
-   (furo lançado sem imagem), cria o registro só com a medida. */
+   (buraco lançado sem imagem), cria o registro só com a medida. */
 async function gm_rfEdDim(uid, tipo, campo, valor){
   try{
     const furos = await gm_dbGetAll('furos');
@@ -22394,7 +22411,7 @@ async function gm_rfEdDim(uid, tipo, campo, valor){
     const v = (valor==='' ? null : parseFloat(String(valor).replace(',','.')));
     const base = fo ? {...fo} : {
       furoUid:uid, medicaoUid:f.medicaoUid||null, furoNum:f.num, tipo,
-      rotulo:`Furo ${f.num} ${tipo==='antes'?'Antes':'Depois'}`,
+      rotulo:`Buraco ${f.num} ${tipo==='antes'?'Antes':'Depois'}`,
       enviada:false, url:'', arquivo:'', somenteMedida:true
     };
     base[campo] = v;
@@ -22403,7 +22420,7 @@ async function gm_rfEdDim(uid, tipo, campo, valor){
     base.volume = (base.area&&E) ? +(base.area*(E/100)).toFixed(4) : null;
     if(fo) await gm_dbPut('fotos', base); else await gm_dbAdd('fotos', base);
     if(tipo==='antes') await gm_ponteDevolve(uid, campo, v);
-    await gm_histLog('Editou medida','furo', uid, `Furo ${f.num} · ${tipo} · ${campo} = ${v==null?'—':v}`, '');
+    await gm_histLog('Editou medida','furo', uid, `Buraco ${f.num} · ${tipo} · ${campo} = ${v==null?'—':v}`, '');
     await gm_rfEdRender(); await gm_edAtualizarTelas();
     if(gm_syncLigado()) gm_syncAgora(true);
   }catch(err){ gm_alerta('rf-ed-err','Não deu para salvar a medida: '+gm_esc(err.message||err)); }
@@ -22426,21 +22443,21 @@ async function gm_rfDiaAddFuro(){
       validadoPor:(CU==='g'?gm_usuarioNome():''), validadoEm:(CU==='g'?new Date().toISOString():''),
       motivoDevolucao:'', fotos:[null,null]
     });
-    await gm_histLog('Lançou','furo', null, `Furo ${max+1} lançado manualmente em ${gm_fmtData(dia)}`, '');
-    gm_alerta('rf-ed-ok', `Furo <b>${max+1}</b> criado. Preencha as medidas na linha.`);
+    await gm_histLog('Lançou','furo', null, `Buraco ${max+1} lançado manualmente em ${gm_fmtData(dia)}`, '');
+    gm_alerta('rf-ed-ok', `Buraco <b>${max+1}</b> criado. Preencha as medidas na linha.`);
     await gm_rfEdRender(); await gm_edAtualizarTelas();
     if(gm_syncLigado()) gm_syncAgora(true);
   }catch(err){ gm_alerta('rf-ed-err','Não deu para criar o furo: '+gm_esc(err.message||err)); }
 }
 function gm_rfEdExcluir(uid, num){
-  gm_confirmar('Excluir furo', `O furo <b>${num}</b> e as medidas dele saem da medição e do relatório. Continuar?`,
+  gm_confirmar('Excluir furo', `O buraco <b>${num}</b> e as medidas dele saem da medição e do relatório. Continuar?`,
     async ()=>{
       const furos = await gm_dbGetAll('furos');
       const f = furos.find(x=>x.uid===uid); if(!f) return;
       const fotos = (await gm_dbGetAll('fotos')).filter(x=>x.furoUid===uid);
       for(const ft of fotos) await gm_dbDelete('fotos', ft.id);
       await gm_dbDelete('furos', f.id);
-      await gm_histLog('Excluiu','furo', uid, `Furo ${num} de ${gm_fmtData(f.data)}`, '');
+      await gm_histLog('Excluiu','furo', uid, `Buraco ${num} de ${gm_fmtData(f.data)}`, '');
       await gm_rfEdRender(); await gm_edAtualizarTelas();
       if(gm_syncLigado()) gm_syncAgora(true);
     });
@@ -22465,7 +22482,7 @@ async function gm_boot(){
 }
 /* ======================================================================
    PONTE COM O APP DE CAMPO
-   O apontador grava as medidas no próprio furo (larg e comp em metros,
+   O apontador grava as medidas no próprio buraco (larg e comp em metros,
    prof em metros: 0,03 = 3 cm). O escritório lê as medidas na foto
    (largura e comprimento em metros, espessura em CENTÍMETROS).
    A ponte copia uma coisa na outra nos dois sentidos e nunca apaga
@@ -22497,7 +22514,7 @@ async function gm_ponteCampo(forcar){
         const base = fo ? {...fo} : {
           furoUid:f.uid, relatorioUid:f.relatorioUid||null,
           medicaoUid:f.medicaoUid||null, furoNum:f.num, tipo:'antes',
-          rotulo:`Furo ${f.num} Antes`,
+          rotulo:`Buraco ${f.num} Antes`,
           enviada:false, url:'', arquivo:'', somenteMedida:true
         };
         let mudou = false;
@@ -22512,7 +22529,7 @@ async function gm_ponteCampo(forcar){
         ajustados++;
       }
     }
-    /* todo furo precisa de um relatório do dia/equipe para aparecer no RF */
+    /* todo buraco precisa de um relatório do dia/equipe para aparecer no RF */
     try{ await gm_relMigrar(); }catch(e){ console.warn('GEMAV · relatórios do dia:', e); }
   }catch(e){ console.warn('GEMAV · ponte com o app de campo:', e); }
   finally{ gm_PONTE.rodando = false; gm_PONTE.ultima = Date.now(); }
@@ -22551,7 +22568,7 @@ const gm_PAGINAS = {
     }
   };
 })();
-/* A tarja de furos a validar no menu lateral. */
+/* A tarja de buracos a validar no menu lateral. */
 function gm_histBadgeMenu(n){
   const b=document.getElementById('hist-badge'); if(!b) return;
   b.textContent=n; b.style.display = n ? '' : 'none';
